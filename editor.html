@@ -24,12 +24,18 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 
 .logo-img{height:40px;width:auto;display:block}
 .logo-name{font:700 18px Kanit,sans-serif;color:var(--ink);white-space:nowrap}
+.an-spin{animation:an-spin 3s linear infinite}.an-bounce{animation:an-bounce 1.6s ease-in-out infinite}.an-pulse{animation:an-pulse 1.4s ease-in-out infinite}.an-wiggle{animation:an-wiggle 1.2s ease-in-out infinite}.an-float{animation:an-float 3s ease-in-out infinite}
+svg[class*="an-"]{transform-origin:50% 50%;display:block}
+@keyframes an-spin{to{transform:rotate(360deg)}}@keyframes an-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14%)}}@keyframes an-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@keyframes an-wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}@keyframes an-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8%)}}
+.elq{width:100%;box-sizing:border-box;margin:8px 0 6px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px}
+.fth{display:block;width:44px;height:44px}
 </style>
 <style>#rail a{border:0;background:none;color:var(--mut);border-radius:10px;padding:10px 0 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;text-decoration:none}#rail a:hover{color:var(--ink);background:var(--soft)}#rail a svg.i{width:22px;height:22px}</style></head>
 <body>
 <div class="app" id="app">
 
 <style>
+html,body{overflow-x:hidden}
 header{grid-area:top;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--pan);border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:8px;font:700 20px Kanit,sans-serif;flex:none}
 .logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--acc);color:#fff;font-size:20px}
@@ -40,6 +46,40 @@ header .sp{flex:1}
 #size{height:42px;border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:0 8px;font-size:16px}
 #dlb{height:42px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:500;padding:0 18px;display:flex;align-items:center;gap:6px}
 @media(max-width:760px){#fname{width:110px}.logo span{display:none}#dlb span{display:none}#dlb{padding:0 12px}}
+#sh{position:fixed;top:50%;left:50%;right:auto;bottom:auto;margin:0;transform:translate(-50%,-50%);width:min(660px,94vw);max-height:90vh;overflow:auto;padding:0}
+.shtabs{display:flex;gap:4px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--pan);z-index:1}
+.shtabs button{height:36px;border:0;background:none;border-radius:8px;padding:0 12px;color:var(--mut);font:inherit;font-weight:500}
+.shtabs button.on{background:var(--soft);color:var(--ink)}
+.shtabs .x{margin-left:auto}
+#sh section{padding:18px}
+#sh .fl{display:block;font-weight:600;margin:14px 0 6px}
+#sh .row{display:flex;gap:8px}
+#sh input:not([type]),#sh select,#sh input[type=text],#sh textarea{font:inherit;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--pan);color:var(--ink);flex:1;min-width:0}
+#sh textarea{height:70px;padding:8px 12px;margin-top:10px;width:100%;box-sizing:border-box}
+#sh button{height:40px;border:1px solid var(--line);background:var(--pan);color:var(--ink);border-radius:10px;padding:0 14px;font:inherit;white-space:nowrap}
+#sh button.pri{background:var(--acc);color:#fff;border:0}
+#sh button:disabled{opacity:.45;cursor:not-allowed}
+#sh select{flex:0 0 auto;width:auto}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:16px}
+#sh .sgrid button{height:auto;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;white-space:normal;text-align:center}
+.sgrid i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700}
+.sgrid i svg{width:20px;height:20px;display:block}
+.sgrid i.bi{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.sgrid i.bi svg{width:22px;height:22px}
+.fmts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.fc{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;position:relative}
+.fc:has(input:checked){border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.fc small{color:var(--mut);line-height:1.4}
+#sh .fc input{position:absolute;opacity:0;height:0;width:0;padding:0;border:0}
+.opt{display:grid;gap:10px;margin-top:16px}
+.opt label{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.opt .ck{justify-content:flex-start}
+.opt .ck input{width:18px;height:18px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:16px 0 0}
+fieldset label{display:flex;gap:8px;align-items:center;margin:6px 0}
+fieldset input[type=radio]{width:auto;height:auto}
+#sh-custom{flex:none!important;width:160px;margin-left:8px}
+#sh-msg{margin:12px 18px 18px;color:var(--mut);min-height:1.4em}
 </style>
 <header>
   <div class="logo"><img src="assets/logo-sun.png" alt="Lamun Studio" class="logo-img"><span class="logo-name">Lamun Studio</span></div>
@@ -48,6 +88,7 @@ header .sp{flex:1}
   <button class="hb" id="undo" title="เลิกทำ (Ctrl+Z)" aria-label="เลิกทำ"><svg class="i" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
   <button class="hb" id="redo" title="ทำซ้ำ (Ctrl+Y)" aria-label="ทำซ้ำ"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button id="play" class="hb" title="เล่นสไลด์">▶ เล่นสไลด์</button>
   <select id="size" aria-label="ขนาดงาน"></select>
+  <button id="shb" class="hb" style="padding:0 14px;font-weight:500">แชร์</button>
   <button id="dlb"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><span>ดาวน์โหลด</span></button>
 </header>
 
@@ -116,6 +157,18 @@ header .sp{flex:1}
  #pan{display:none;max-height:44dvh;border-right:0;border-top:1px solid var(--line)}
  .app.open #pan{display:block}
 }
+@media(max-width:760px){
+ header{overflow-x:auto;gap:6px;padding:0 8px;scrollbar-width:none}
+ header::-webkit-scrollbar{display:none}
+ header>*{flex-shrink:0}
+ header .sp{display:none}
+ #play{white-space:nowrap;font-size:13px;padding:0 10px}
+ #size{max-width:104px}
+ #fname{width:96px}
+ #zf{display:none}
+ .pgs{left:8px;bottom:8px;max-width:calc(100% - 190px)}
+ .pgs button{min-width:auto;padding:0 8px;flex-shrink:0}
+}
 </style>
 <nav id="rail" aria-label="เครื่องมือ">
   <a id="gohome" href="index.html" aria-label="หน้าหลัก"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>หน้าหลัก</a>
@@ -164,7 +217,7 @@ header .sp{flex:1}
 .gd{position:absolute;background:#ff2fa0;display:none;z-index:3;pointer-events:none}
 #gv{top:0;bottom:0;width:1px}#gh{left:0;right:0;height:1px}
 .pgs{position:absolute;left:16px;bottom:16px;display:flex;gap:4px;align-items:center;max-width:calc(100% - 260px);overflow-x:auto;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:3px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-.pgs button{border:0;background:none;height:34px;min-width:34px;padding:0 9px;border-radius:9px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.pgs button{flex-shrink:0;border:0;background:none;height:34px;min-width:34px;padding:0 9px;border-radius:9px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
 .pgs button:hover{background:var(--soft)}
 .pgs button.on{background:var(--acc,#7d2ae8);color:#fff}
 #show{position:fixed;inset:0;background:#0b0d14;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
@@ -208,12 +261,39 @@ dialog h2{margin:0 0 12px;font-size:20px}
 .drow .pri{background:var(--acc);color:#fff;border:0}
 .drow button{border:1px solid var(--line);background:var(--pan)}
 </style>
-<dialog id="dl">
-  <h2>บันทึกงานเป็นรูปภาพ</h2>
-  <img id="pv" alt="ตัวอย่างงานที่ออกแบบ">
-  <p class="mut" style="margin-top:12px">ถ้ากดปุ่มบันทึกแล้วไม่มีไฟล์ ให้คลิกขวา (หรือกดค้าง) ที่รูปด้านบน แล้วเลือก "บันทึกรูปภาพ"</p>
-  <div class="drow"><button id="dla" class="pri">บันทึกเป็น PNG</button><button id="dlc">ปิด</button></div>
-  <p class="mut" id="dlm" style="margin:10px 0 0"></p>
+<dialog id="sh">
+  <div class="shtabs">
+    <button data-t="share" class="on">แชร์</button>
+    <button data-t="dl">ดาวน์โหลด</button>
+    <button class="x" id="shx" aria-label="ปิด">✕</button>
+  </div>
+  <section id="t-share">
+    <label class="fl" for="sh-mail">เชิญทางอีเมล</label>
+    <div class="row"><input id="sh-mail" type="text" placeholder="ที่อยู่อีเมลผู้รับ (คั่นด้วยคอมมา)"><button class="pri" id="sh-send">ส่ง</button></div>
+    <label class="fl" for="sh-acc">สิทธิ์การเข้าถึง</label>
+    <select id="sh-acc" style="width:100%"><option value="private">คุณเท่านั้นที่เข้าถึงได้</option><option value="link">ทุกคนที่มีลิงก์เข้าชมได้</option></select>
+    <p class="mut" id="sh-acct" style="margin:8px 0 0;color:var(--mut)"></p>
+    <label class="fl" for="sh-link">ลิงก์งาน</label>
+    <div class="row"><input id="sh-link" type="text" readonly><button id="sh-copy">คัดลอกลิงก์</button></div>
+    <textarea id="sh-embed" hidden readonly></textarea>
+    <div class="sgrid" id="sh-grid"></div>
+  </section>
+  <section id="t-dl" hidden>
+    <div class="fmts" id="sh-fmts"></div>
+    <div class="opt">
+      <label>ค่าที่ตั้งไว้ล่วงหน้า <select id="sh-preset"><option value="1">ดิจิทัล (1x)</option><option value="2">งานพิมพ์ (2x คมชัดกว่า)</option></select></label>
+      <label>โปรไฟล์สี <select id="sh-color"><option>RGB (sRGB)</option><option disabled>CMYK (ไม่รองรับในเว็บนี้)</option></select></label>
+      <label class="ck"><input type="checkbox" id="sh-sep" checked> ดาวน์โหลดหน้าเป็นไฟล์แยก</label>
+    </div>
+    <fieldset>
+      <legend>เลือกหน้า</legend>
+      <label><input type="radio" name="pg" value="all" checked> ทุกหน้า</label>
+      <label><input type="radio" name="pg" value="cur"> หน้านี้</label>
+      <label><input type="radio" name="pg" value="custom"> ตั้งค่าเอง <input type="text" id="sh-custom" placeholder="เช่น 1,3-4" disabled></label>
+    </fieldset>
+    <div style="margin-top:16px"><button class="pri" id="sh-go">ดาวน์โหลด</button></div>
+  </section>
+  <p id="sh-msg"></p>
 </dialog>
 
 <div id="show" hidden><div id="sbox"><div id="sst"></div></div><div id="sbar"><button id="sprev">◀ ก่อนหน้า</button><span id="sno"></span><button id="snext">ถัดไป ▶</button><button id="sclose">ปิด ✕</button></div></div>
@@ -224,6 +304,23 @@ const stage=$('stage'),wrap=$('wrap'),board=$('board'),app=$('app');
 const FONTS=['Kanit','Prompt','Sarabun','Mitr','Itim','Charm'];
 const SIZES={sq:[1080,1080,'โพสต์ 1:1'],st:[1080,1920,'สตอรี่ 9:16'],wd:[1920,1080,'ปก/สไลด์ 16:9'],a4:[1240,1754,'โปสเตอร์ A4']};
 const SH={rect:'M0 0H100V100H0Z',round:'M18 0H82Q100 0 100 18V82Q100 100 82 100H18Q0 100 0 82V18Q0 0 18 0Z',circle:'M50 0A50 50 0 1 1 50 100A50 50 0 1 1 50 0Z',tri:'M50 0L100 100H0Z',star:'M50 0L61.8 35.4H98.5L68.9 57.3L80.2 92.7L50 70.8L19.8 92.7L31.1 57.3L1.5 35.4H38.2Z',heart:'M50 95L9 54C-6 38-2 12 20 6C34 2 45 10 50 20C55 10 66 2 80 6C102 12 106 38 91 54Z',dia:'M50 0L100 50L50 100L0 50Z',arrow:'M0 35H58V8L100 50L58 92V65H0Z',hex:'M25 0H75L100 50L75 100H25L0 50Z',blob:'M52 2C76 0 98 18 98 46C98 74 80 98 50 98C22 98 2 78 4 50C6 24 26 4 52 2Z',pill:'M25 0H75A25 25 0 0 1 75 100H25A25 25 0 0 1 25 0Z',line:'M0 0H100V100H0Z'};
+function rrOn(e){return !!e.rad&&(e.shape==='round'||e.shape==='pill')}
+function shPath(e){if(!rrOn(e))return SH[e.shape];const w=e.w,h=e.h,r=Math.max(0,Math.min(e.rad,w/2,h/2));return `M${r} 0H${w-r}A${r} ${r} 0 0 1 ${w} ${r}V${h-r}A${r} ${r} 0 0 1 ${w-r} ${h}H${r}A${r} ${r} 0 0 1 0 ${h-r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`}
+function shVB(e){return rrOn(e)?`0 0 ${e.w} ${e.h}`:'0 0 100 100'}
+function frameR(e){const w=e.w,h=e.h,s=e.shape;if(s==='round'){const v=Math.max(0,Math.min(e.rad||24,w/2,h/2));return[v,v,v,v]}if(s==='pill'){const m=Math.min(w,h)/2;return[m,m,m,m]}if(s==='arch'){const v=Math.min(w/2,h);return[v,v,0,0]}return[0,0,0,0]}
+function framePath(e){const w=e.w,h=e.h,s=e.shape;
+  if(s==='circle')return `M0 ${h/2}A${w/2} ${h/2} 0 1 0 ${w} ${h/2}A${w/2} ${h/2} 0 1 0 0 ${h/2}Z`;
+  if(s==='dia')return `M${w/2} 0L${w} ${h/2}L${w/2} ${h}L0 ${h/2}Z`;
+  if(s==='hex')return `M${w*.25} 0H${w*.75}L${w} ${h/2}L${w*.75} ${h}H${w*.25}L0 ${h/2}Z`;
+  const [tl,tr,br,bl]=frameR(e);
+  return `M${tl} 0H${w-tr}A${tr} ${tr} 0 0 1 ${w} ${tr}V${h-br}A${br} ${br} 0 0 1 ${w-br} ${h}H${bl}A${bl} ${bl} 0 0 1 0 ${h-bl}V${tl}A${tl} ${tl} 0 0 1 ${tl} 0Z`}
+function frameArea(e){const p=e.padR||[0,0,0,0];return{x:p[3]*e.w,y:p[0]*e.h,w:e.w*(1-p[1]-p[3]),h:e.h*(1-p[0]-p[2])}}
+function frameDom(d,e){d.style.clipPath=`path('${framePath(e)}')`;d.style.background=e.fill||'#e5e7eb';const a=frameArea(e);let im=d.querySelector('.fim');
+  if(e.src||e.ph){if(!im){im=document.createElement('div');im.className='fim';im.style.cssText='position:absolute;overflow:hidden;pointer-events:none';d.append(im)}
+    im.style.left=a.x+'px';im.style.top=a.y+'px';im.style.width=a.w+'px';im.style.height=a.h+'px';
+    if(e.src){im.style.background='none';let i=im.querySelector('img');if(!i){i=document.createElement('img');i.alt='';i.draggable=false;i.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.append(i)}if(i.getAttribute('src')!==e.src)i.src=e.src}
+    else{im.style.background=e.ph;const i=im.querySelector('img');if(i)i.remove()}
+  }else if(im)im.remove()}
 const SHN={rect:'สี่เหลี่ยม',round:'มุมมน',circle:'วงกลม',tri:'สามเหลี่ยม',star:'ดาว',heart:'หัวใจ',dia:'ข้าวหลามตัด',arrow:'ลูกศร',hex:'หกเหลี่ยม',blob:'ก้อนกลม',pill:'แคปซูล',line:'เส้น'};
 const COLORS=['#1d1f27','#ffffff','#ff5a36','#e63946','#ff4d79','#ffc2d4','#ffd23f','#f4a261','#2d6a4f','#52b788','#264653','#2a9d8f','#1d4ed8','#7dd3fc','#6d28d9','#3b2a20','#d9a066','#f7f3ea','#9ca3af','#fde68a'];
 let uid=0;const nid=()=>'e'+(++uid)+Math.random().toString(36).slice(2,6);
@@ -332,7 +429,24 @@ const TPL=[
  {name:'หน้าว่าง',bg:'#ffffff',els:[]}
 ];
 
-const CATS=['ทั้งหมด','โพสต์','ประกาศ','อีเมล'];
+const CATS=['ทั้งหมด','โพสต์','ประกาศ','อีเมล','งานนำเสนอ','เรซูเม่','โปสเตอร์ A4','ไวท์บอร์ด','เอกสาร','โลโก้','กรอบรูป'];
+const CAT_SHOW=8;
+const allTpl=()=>TPL.concat(window.LAMUN_CATALOG||[]);
+function tplIdx(c){
+  const base=allTpl(),n={},out=[];
+  base.forEach((x,i)=>{
+    const xc=x.cat||'โพสต์';
+    if(c==='ทั้งหมด'){if(i<TPL.length){out.push(i);return}n[xc]=(n[xc]||0)+1;if(n[xc]<=CAT_SHOW)out.push(i);return}
+    if(xc===c)out.push(i);
+  });
+  return out;
+}
+let catP=null;
+function ensureCatalog(){
+  if(window.LAMUN_CATALOG||catP)return;
+  catP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='assets/catalog.js';s.onload=res;s.onerror=rej;document.head.append(s)});
+  catP.then(()=>{if(tab==='tpl')panel('tpl')},()=>{catP=null;const p=$('pan');if(p&&tab==='tpl')p.insertAdjacentHTML('beforeend','<p class="mut">โหลดแม่แบบไม่สำเร็จ ลองเปิดแท็บแม่แบบอีกครั้ง</p>')});
+}
 let tplCat='ทั้งหมด';
 let S=null,sel=null,hist=[],fut=[],uploads=[],tab='tpl',pick='#ff5a36',k=1,z=1,drag=null,sig='';
 const cur=()=>S.els.find(e=>e.id===sel);
@@ -348,9 +462,9 @@ function node(e){
   }else{
     s.height=e.h+'px';
     if(e.type==='shape'){
-      d.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${SH[e.shape]}"/></svg>`;
+      d.innerHTML=`<svg viewBox="${shVB(e)}" preserveAspectRatio="none"><path d="${shPath(e)}"/></svg>`;
       d.querySelector('path').setAttribute('fill',e.fill);
-    }else if(e.type==='svg'){d.innerHTML=svgOf(e)}else{const i=document.createElement('img');i.src=e.src;i.alt='';i.draggable=false;d.append(i)}
+    }else if(e.type==='svg'){d.innerHTML=svgOf(e);if(e.anim&&e.anim!=='none')d.firstElementChild.classList.add('an-'+e.anim)}else if(e.type==='frame'){frameDom(d,e)}else{const i=document.createElement('img');i.src=e.src;i.alt='';i.draggable=false;d.append(i)}
   }
   return d;
 }
@@ -392,15 +506,15 @@ function save(){try{localStorage.setItem('lamun-v1',JSON.stringify({S,uploads}))
 /* toolbar */
 const AL={left:'M4 6h16M4 10h10M4 14h16M4 18h10',center:'M4 6h16M7 10h10M4 14h16M7 18h10',right:'M4 6h16M10 10h10M4 14h16M10 18h10'};
 function props(){
-  const e=S&&cur(),tb=$('tb'),s=e?e.type+e.id:'none';
+  const e=S&&cur(),tb=$('tb'),s=e?e.type+e.id+(e.type==='frame'&&e.src?'+img':''):'none';
   if(s!==sig){
     sig=s;
     const common=`<span class="sep"></span><label class="op">โปร่งใส <input type="range" data-p="opacity" min="0.1" max="1" step="0.05"></label><button data-a="up" title="ยกขึ้นหน้า">ขึ้นหน้า</button><button data-a="down" title="ส่งไปหลัง">ไปหลัง</button><button data-a="dup" title="ทำสำเนา (Ctrl+D)">ทำสำเนา</button><button data-a="del" class="danger" title="ลบ (Delete)">ลบ</button>`;
     if(!e)tb.innerHTML=`<span class="lbl">สีพื้นหลัง</span><label class="sw" title="สีพื้นหลัง"><input type="color" data-p="bg"></label><span class="hint">คลิกชิ้นงานเพื่อแก้ไข · ดับเบิลคลิกข้อความเพื่อพิมพ์ · ลากมุมเพื่อย่อขยาย</span>`;
     else if(e.type==='text')tb.innerHTML=`<select data-p="font" aria-label="ฟอนต์">${FONTS.map(f=>`<option value="${f}" style="font-family:${f}">${f}</option>`).join('')}</select><input type="number" data-p="size" min="8" max="600" aria-label="ขนาดตัวอักษร"><label class="sw" title="สีตัวอักษร"><input type="color" data-p="color"></label><button data-t="bold" aria-label="ตัวหนา"><b>B</b></button><button data-t="italic" aria-label="ตัวเอียง"><i>I</i></button><span class="grp">${Object.keys(AL).map(a=>`<button data-t="${a}" aria-label="จัด${a==='left'?'ชิดซ้าย':a==='center'?'กึ่งกลาง':'ชิดขวา'}"><svg class="i" viewBox="0 0 24 24"><path d="${AL[a]}"/></svg></button>`).join('')}</span><button data-a="edit">พิมพ์ข้อความ</button>`+common;
-    else tb.innerHTML=(e.type==='shape'||e.type==='svg'?`<span class="lbl">สี</span><label class="sw" title="สีรูปทรง"><input type="color" data-p="fill"></label>`:`<span class="lbl">รูปภาพ</span>`)+common;
+    else tb.innerHTML=(e.type==='shape'||e.type==='svg'||e.type==='frame'?`<span class="lbl">สี</span><label class="sw" title="สีรูปทรง"><input type="color" data-p="fill"></label>`:`<span class="lbl">รูปภาพ</span>`)+(e.type==='svg'?animSel():'')+(e.type==='frame'&&e.src?'<button data-a="rmimg" title="เอารูปออกจากกรอบ">เอารูปออก</button>':'')+common;
   }
-  tb.querySelectorAll('[data-p]').forEach(i=>{if(i===document.activeElement)return;const p=i.dataset.p;i.value=p==='bg'?S.bg:e[p]});
+  tb.querySelectorAll('[data-p]').forEach(i=>{if(i===document.activeElement)return;const p=i.dataset.p;i.value=p==='bg'?S.bg:(p==='anim'&&e[p]==null?'none':e[p])});
   tb.querySelectorAll('[data-t]').forEach(b=>{const t=b.dataset.t;b.classList.toggle('on',!!e&&(t==='bold'?e.bold:t==='italic'?e.italic:e.align===t))});
 }
 $('tb').addEventListener('input',ev=>{
@@ -411,7 +525,7 @@ $('tb').addEventListener('input',ev=>{
   render();
 });
 $('tb').addEventListener('click',ev=>{
-  const b=ev.target.closest('button');if(!b)return;const e=cur(),t=b.dataset.t;
+  const b=ev.target.closest('button');if(!b)return;if(b.dataset.a==='rmimg'){const f=cur();if(f){snap();delete f.src;render()}return}const e=cur(),t=b.dataset.t;
   if(t&&e){snap();if(t==='bold')e.bold=!e.bold;else if(t==='italic')e.italic=!e.italic;else e.align=t;render()}
   if(b.dataset.a)act(b.dataset.a);
 });
@@ -498,6 +612,7 @@ function place(e){
   const d=nodeOf(e.id);if(!d)return;
   d.style.left=e.x+'px';d.style.top=e.y+'px';d.style.width=e.w+'px';
   if(e.type==='text'){d.style.fontSize=e.size+'px';e.h=d.offsetHeight}else d.style.height=e.h+'px';
+  if(e.type==='frame')frameDom(d,e);
   drawSel();
   if(e.type==='text'){const n=$('tb').querySelector('[data-p=size]');if(n&&n!==document.activeElement)n.value=e.size}
 }
@@ -514,6 +629,45 @@ function addImg(src){
   im.onload=()=>{const r=Math.min(S.w*.6/im.width,S.h*.6/im.height,1);add({id:nid(),type:'img',src,w:Math.round(im.width*r),h:Math.round(im.height*r),opacity:1})};
   im.src=src;
 }
+let elQ='';
+const ANIMS=[['none','ไม่เคลื่อนไหว'],['spin','หมุน'],['bounce','เด้ง'],['pulse','เต้น'],['wiggle','ส่าย'],['float','ลอย']];
+function animSel(){return `<select data-p="anim" aria-label="การเคลื่อนไหว">${ANIMS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>`}
+const FRAME_KINDS=[['rect','กรอบสี่เหลี่ยม','rectangle square'],['round','กรอบมุมมน','rounded corner'],['circle','กรอบวงกลม','circle round'],['pill','กรอบแคปซูล','pill capsule oval'],['arch','กรอบโค้งบน','arch'],['dia','กรอบเพชร','diamond'],['hex','กรอบหกเหลี่ยม','hexagon'],['polaroid','กรอบโพลารอยด์','polaroid instant photo']];
+const ANIM_SET=[['ดาว','spin'],['หัวใจ','pulse'],['ดาวยิ้ม','bounce'],['จรวด','float'],['ดอกทานตะวัน','spin'],['ลูกโป่ง','float'],['ลูกบอล','bounce'],['ลูกโอ๊กยิ้ม','wiggle'],['ฟองสบู่','float'],['ป้ายแชท','wiggle'],['ติ๊กถูก','pulse'],['เพชร','spin'],['สายรุ้ง','wiggle'],['ดวงอาทิตย์','spin'],['หมีน้อย','bounce'],['ปลา','float']];
+const EN={"เมฆ": "cloud", "ดวงอาทิตย์": "sun", "พระจันทร์": "moon night", "ดาวระยิบ": "sparkle twinkle", "ดาว": "star", "สติกเกอร์ดาวเจาะ": "star sticker", "หัวใจ": "heart love", "ใบไม้": "leaf", "ดอกไม้": "flower", "ต้นไม้": "tree", "ภูเขา": "mountain", "คลื่น": "wave sea", "หยดน้ำ": "water drop", "สายฟ้า": "lightning bolt", "ลูกศร": "arrow", "ติ๊กถูก": "check tick", "กากบาท": "cross x", "ป้ายแชท": "chat bubble", "หมุดสถานที่": "pin location map", "จดหมาย": "mail email letter envelope", "โน้ตเพลง": "music note", "กล้อง": "camera photo", "กล่องของขวัญ": "gift box present", "มงกุฎ": "crown king", "ริบบิ้น": "ribbon", "เหรียญตรา": "medal badge", "แก้วกาแฟ": "coffee cup", "เค้ก": "cake birthday", "ธง": "flag", "ที่คั่นหนังสือ": "bookmark", "ถ้วยรางวัล": "trophy award", "จรวด": "rocket launch", "เครื่องบินกระดาษ": "paper plane", "บ้าน": "home house", "กราฟแท่ง": "chart graph bar", "นาฬิกา": "clock time", "กุญแจ": "key", "กระดิ่ง": "bell notification", "โล่": "shield", "ปลา": "fish", "วงแหวน": "ring planet", "กรอบ": "frame border", "ขีดเส้นใต้": "underline", "ผีเสื้อ": "butterfly", "ดาวหาง": "comet", "ฟองสบู่": "bubble", "เต่า": "turtle", "ร่ม": "umbrella", "ไอศกรีม": "ice cream", "ส้ม": "orange fruit", "แอปเปิ้ล": "apple fruit", "ชามข้าว": "bowl rice", "แมว": "cat", "หมวกบัณฑิต": "graduation cap", "เพชร": "diamond gem", "โคมไฟ": "lamp light", "ลูกโป่ง": "balloon party", "ดอกกุหลาบ": "rose flower", "สายรุ้ง": "rainbow", "กระต่าย": "rabbit bunny", "นก": "bird", "ต้นคริสต์มาส": "christmas tree", "ดาวหิมะ": "snowflake winter", "โทรศัพท์": "phone", "เครื่องหมายอัศเจรีย์": "exclamation alert", "ป้ายราคา": "price tag sale", "ตั๋ว": "ticket", "ลูกบอล": "ball sport", "แว่นตา": "glasses", "หนังสือ": "book", "ดินสอ": "pencil write", "แปรงทาสี": "brush paint", "ดาวเคราะห์": "planet space", "ก้อนหิน": "stone rock", "ใบโคลเวอร์": "clover lucky", "รถยนต์": "car", "จักรยาน": "bicycle bike", "ปลาวาฬ": "whale", "ดอกทานตะวัน": "sunflower", "ไวน์แก้ว": "wine glass", "ไฟฟ้าแรง": "electric power", "ประตูเปิด": "door open", "กุ้ง": "shrimp", "หมีน้อย": "bear teddy", "เมฆยิ้ม": "smile cloud", "ดาวยิ้ม": "smile star happy", "สตรอว์เบอร์รี่ยิ้ม": "strawberry", "ลูกโอ๊กยิ้ม": "acorn", "เทปกาว": "tape", "คลิปหนีบกระดาษ": "paper clip", "เมฆพูด": "speech cloud chat", "สไลด์": "slide presentation board", "ไวท์บอร์ด": "whiteboard"};
+const SH_EN={rect:'square box',round:'rounded corner',circle:'round ring oval',tri:'triangle',star:'star',heart:'love',dia:'diamond',arrow:'arrow',hex:'hexagon',blob:'blob',pill:'capsule oval'};
+const ANIM_TH={spin:'หมุน spin rotate',bounce:'เด้ง bounce',pulse:'เต้น pulse beat',wiggle:'ส่าย wiggle',float:'ลอย float'};
+function frameNew(k){const polaroid=k==='polaroid';const sz={pill:[360,180],arch:[300,360],polaroid:[300,360]}[k]||[300,300];
+  const e={id:nid(),type:'frame',shape:polaroid?'rect':k,fill:polaroid?'#ffffff':pick,ph:polaroid?'#e2e8f0':undefined,rad:24,w:sz[0],h:sz[1],opacity:1};
+  if(polaroid)e.padR=[0.04,0.04,0.2,0.04];
+  return e}
+function recentKeys(){try{return JSON.parse(localStorage.getItem('lamun-recent')||'[]')}catch(_){return[]}}
+function addRecent(k){try{const r=[k,...recentKeys().filter(x=>x!==k)].slice(0,12);localStorage.setItem('lamun-recent',JSON.stringify(r))}catch(_){}}
+function useKey(k){const [kind,a,b]=k.split('|');let e=null;
+  if(kind==='shape')e=sh({shape:a,fill:pick,w:a==='line'?500:300,h:a==='line'?10:a==='pill'?150:300});
+  else if(kind==='frame')e=frameNew(a);
+  else if(kind==='icon')e={id:nid(),type:'svg',ic:a,fill:pick,w:260,h:260,opacity:1};
+  else if(kind==='anim')e={id:nid(),type:'svg',ic:a,fill:pick,w:260,h:260,opacity:1,anim:b};
+  if(!e)return;addRecent(k);add(e)}
+function ELITEMS(){const out=[];
+  Object.keys(SH).filter(s=>s!=='line').forEach(s=>out.push({key:'shape|'+s,kind:'shape',name:SHN[s],kw:(SHN[s]+' '+s+' '+(SH_EN[s]||'')+' รูปทรง shape').toLowerCase(),th:`<svg viewBox="0 0 100 100"><path d="${SH[s]}" fill="${pick}"/></svg>`}));
+  FRAME_KINDS.forEach(([k,n,en])=>out.push({key:'frame|'+k,kind:'frame',name:n,kw:(n+' '+en+' กรอบ frame').toLowerCase(),th:`<svg viewBox="0 0 100 100"><path d="${framePath({shape:k==='polaroid'?'rect':k,w:100,h:100,rad:22})}" fill="${pick}"/></svg>`}));
+  ICONS.forEach(x=>out.push({key:'icon|'+x.n,kind:'icon',name:x.n,kw:(x.n+' '+(EN[x.n]||'')+' ไอคอน icon').toLowerCase(),th:`<svg viewBox="0 0 100 100">${x.s.split('{c}').join(pick)}</svg>`}));
+  ANIM_SET.forEach(([n,a])=>{const x=ICONS.find(v=>v.n===n);if(!x)return;out.push({key:`anim|${n}|${a}`,kind:'anim',name:`${n} (${ANIM_TH[a].split(' ')[0]})`,kw:(n+' '+ANIM_TH[a]+' เคลื่อนไหว animated animation '+(EN[n]||'')).toLowerCase(),th:`<svg class="an-${a}" viewBox="0 0 100 100">${x.s.split('{c}').join(pick)}</svg>`})});
+  return out}
+function elPanelBody(q){const all=ELITEMS();
+  const grid=list=>`<div class="igrid">${list.map(it=>`<button class="ic" data-key="${it.key}" title="${it.name}" aria-label="${it.name}">${it.th}</button>`).join('')}</div>`;
+  if(q){const words=q.toLowerCase().split(/\s+/).filter(Boolean);const r=all.filter(it=>words.every(w=>it.kw.includes(w)));return `<h3>ผลการค้นหา (${r.length})</h3>`+(r.length?grid(r):'<p class="mut">ไม่พบองค์ประกอบ ลองคำอื่น เช่น ดาว หัวใจ กรอบ</p>')}
+  const rec=recentKeys().map(k=>all.find(i=>i.key===k)).filter(Boolean);
+  return (rec.length?`<h3>ใช้งานล่าสุด</h3>${grid(rec)}`:'')+`<h3>รูปทรง</h3>${grid(all.filter(i=>i.kind==='shape'))}<h3>กรอบรูป</h3>${grid(all.filter(i=>i.kind==='frame'))}<h3>ไอคอนเคลื่อนไหว</h3>${grid(all.filter(i=>i.kind==='anim'))}<h3>ไอคอนและภาพประกอบ</h3>${grid(all.filter(i=>i.kind==='icon'))}`}
+function useImg(src){const e=sel&&cur();if(e&&e.type==='frame'){snap();e.src=src;render();return}addImg(src)}
+async function drawFrame(g,e){g.translate(e.x,e.y);g.fillStyle=e.fill||'#e5e7eb';g.fill(new Path2D(framePath(e)));const a=frameArea(e);
+  if(!e.src){if(e.ph){g.save();g.clip(new Path2D(framePath(e)));g.fillStyle=e.ph;g.fillRect(a.x,a.y,a.w,a.h);g.restore()}return}
+  const im=await loadImg(e.src);if(!im)return;g.save();g.clip(new Path2D(framePath(e)));g.beginPath();g.rect(a.x,a.y,a.w,a.h);g.clip();
+  const sc=Math.max(a.w/im.width,a.h/im.height),iw=im.width*sc,ih=im.height*sc;g.drawImage(im,a.x+(a.w-iw)/2,a.y+(a.h-ih)/2,iw,ih);g.restore()}
+function frameSvg(e,op){const id='fc'+String(e.id).replace(/[^\w-]/g,''),a=frameArea(e),d=framePath(e),esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+  const inner=e.src?`<svg x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" viewBox="0 0 ${a.w} ${a.h}" preserveAspectRatio="xMidYMid slice"><image href="${esc(e.src)}" width="${a.w}" height="${a.h}" preserveAspectRatio="xMidYMid slice"/></svg>`:(e.ph?`<rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" fill="${esc(e.ph)}"/>`:'');
+  return `<g transform="translate(${e.x} ${e.y})" opacity="${op}"><clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${esc(e.fill||'#e5e7eb')}"/><g clip-path="url(#${id})">${inner}</g></g>`}
 function readFile(f){
   return new Promise(res=>{
     const fr=new FileReader();
@@ -527,7 +681,7 @@ function readFile(f){
   });
 }
 async function takeFiles(files,place){
-  for(const f of files){if(!f.type.startsWith('image/'))continue;const s=await readFile(f);if(!s)continue;uploads.unshift(s);if(place)addImg(s)}
+  for(const f of files){if(!f.type.startsWith('image/'))continue;const s=await readFile(f);if(!s)continue;uploads.unshift(s);if(place)useImg(s)}
   uploads=uploads.slice(0,24);save();if(tab==='up')panel('up');
 }
 wrap.addEventListener('dragover',ev=>ev.preventDefault());
@@ -553,7 +707,12 @@ $('pgs').addEventListener('click',ev=>{
   else if(a==='del')delPage();
 });
 function loadTpl(i,quiet){
-  const t=TPL[i];if(!quiet)snap();
+  const t=allTpl()[i];if(!quiet)snap();
+  if(Array.isArray(t.pages)&&t.pages.length){
+    const pg=t.pages.map(p=>({bg:p.bg,els:(p.els||[]).map(e=>({...e,id:nid()})),w:p.w,h:p.h}));
+    S={name:S?S.name:'งานออกแบบของฉัน',w:pg[0].w,h:pg[0].h,bg:pg[0].bg,els:pg[0].els,pages:pg,pi:0};
+    sel=null;return;
+  }
   const [W,H]=t.size||[1080,1080];
   S={name:S?S.name:'งานออกแบบของฉัน',w:W,h:H,bg:t.bg,els:t.els.map(e=>({...e,id:nid()}))};
   sel=null;
@@ -571,11 +730,14 @@ function panel(t){
   document.querySelectorAll('#rail button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   const p=$('pan');
   if(t==='tpl'){
-    p.innerHTML='<h2>แม่แบบ</h2><p class="mut">เลือกหมวด แล้วคลิกแม่แบบเพื่อเริ่ม ข้อความในแม่แบบเป็นตัวอย่าง แก้ได้ทั้งหมด</p><div class="cats">'+CATS.map(c=>`<button class="chip${c===tplCat?' on':''}" data-cat="${c}">${c}</button>`).join('')+'</div><div class="tg" id="tg"></div>';
-    TPL.forEach((x,i)=>{if(tplCat!=='ทั้งหมด'&&(x.cat||'โพสต์')!==tplCat)return;const b=document.createElement('button');b.className='tt';b.dataset.i=i;mini(x,b);const s=document.createElement('span');s.textContent=x.name;b.append(s);$('tg').append(b)});
+    if(!window.LAMUN_CATALOG){p.innerHTML='<h2>แม่แบบ</h2><p class="mut">กำลังโหลดแม่แบบ...</p>';ensureCatalog();return}
+    p.innerHTML='<h2>แม่แบบ</h2><p class="mut">เลือกหมวด แล้วคลิกแม่แบบเพื่อเริ่ม ข้อความในแม่แบบเป็นตัวอย่าง แก้ได้ทั้งหมด</p><div class="cats">'+CATS.map(c=>`<button class="chip${c===tplCat?' on':''}" data-cat="${c}">${c}</button>`).join('')+'</div>'+(tplCat==='ทั้งหมด'?'<p class="mut">แสดงบางส่วนของแต่ละหมวด เลือกหมวดเพื่อดูแม่แบบทั้งหมดในหมวดนั้น</p>':'')+'<div class="tg" id="tg"></div>';
+    const base=allTpl();
+    tplIdx(tplCat).forEach(i=>{const x=base[i];const b=document.createElement('button');b.className='tt';b.dataset.i=i;mini(x,b);const s=document.createElement('span');s.textContent=x.name;b.append(s);$('tg').append(b)});
   }else if(t==='el'){
-    p.innerHTML=`<h2>องค์ประกอบ</h2><p class="mut">เลือกสี แล้วคลิกรูปทรงหรือไอคอนเพื่อเพิ่มลงงาน</p><div class="cols" id="pc">${COLORS.map(c=>`<button class="cl${c===pick?' on':''}" data-c="${c}" style="background:${c}" aria-label="สี ${c}"></button>`).join('')}<label class="cl pick" title="เลือกสีเอง"><input type="color" id="pci" value="${pick}"></label></div><h3>รูปทรง</h3><div class="shg">${Object.keys(SH).map(s=>`<button data-s="${s}" title="${SHN[s]}" aria-label="${SHN[s]}"><svg viewBox="0 0 100 100" preserveAspectRatio="${s==='line'?'none':'xMidYMid meet'}">${s==='line'?'<path d="M0 46H100V54H0Z" fill="'+pick+'"/>':`<path d="${SH[s]}" fill="${pick}"/>`}</svg></button>`).join('')}</div>`;
-    p.insertAdjacentHTML('beforeend','<h3>ไอคอนและภาพประกอบ</h3><div class="igrid">'+ICONS.map(x=>`<button class="ic" data-ic="${x.n}" aria-label="${x.n}" title="${x.n}"><svg viewBox="0 0 100 100">${x.s.split('{c}').join(pick)}</svg></button>`).join('')+'</div>');
+    p.innerHTML=`<h2>องค์ประกอบ</h2><p class="mut">เลือกสี แล้วคลิกองค์ประกอบเพื่อเพิ่มลงงาน</p><div class="cols" id="pc">${COLORS.map(c=>`<button class="cl${c===pick?' on':''}" data-c="${c}" style="background:${c}" aria-label="สี ${c}"></button>`).join('')}<label class="cl pick" title="เลือกสีเอง"><input type="color" id="pci" value="${pick}"></label></div><input id="elq" class="elq" type="search" placeholder="ค้นหาองค์ประกอบ เช่น ดาว หัวใจ กรอบ" aria-label="ค้นหาองค์ประกอบ" value="${elQ.replace(/"/g,'&quot;')}"><div id="elbody"></div>`;
+    $('elbody').innerHTML=elPanelBody(elQ);
+    $('elq').addEventListener('input',ev=>{elQ=ev.target.value.trim();$('elbody').innerHTML=elPanelBody(elQ)});
   }else if(t==='txt'){
     const combos=[['สวัสดีปีใหม่','Charm',700,36],['ลดราคา!','Kanit',700,32],['เปิดร้านแล้ว','Mitr',700,28],['น่ารักจังเลย','Itim',400,30],['ข่าวประชาสัมพันธ์','Sarabun',700,24]];
     p.innerHTML=`<h2>ข้อความ</h2><p class="mut">ดับเบิลคลิกที่ข้อความบนงานเพื่อพิมพ์แก้</p>
@@ -598,6 +760,7 @@ $('rail').addEventListener('click',ev=>{
 });
 $('pan').addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.key){useKey(d.key);return}
   if(d.cat){tplCat=d.cat;panel('tpl')}
   else if(d.i!=null){loadTpl(+d.i);render();if(narrow())app.classList.remove('open')}
   else if(d.c){pick=d.c;panel('el')}
@@ -605,11 +768,11 @@ $('pan').addEventListener('click',ev=>{
   else if(d.x){const w=Math.round(S.w*.8);add(d.x==='h1'?tx({text:'หัวข้อ',size:110,bold:true,w}):d.x==='h2'?tx({text:'หัวข้อย่อย',size:64,font:'Prompt',w}):tx({text:'พิมพ์เนื้อความของคุณที่นี่',size:38,font:'Sarabun',w}))}
   else if(d.cb!=null){const c=$('pan')._combos[+d.cb];add(tx({text:c[0],font:c[1],bold:c[2]>400,size:c[3]*3,w:Math.round(S.w*.8)}))}
   else if(d.ic){add({id:nid(),type:'svg',ic:d.ic,fill:pick,w:260,h:260,opacity:1})}
-  else if(d.u!=null){addImg(uploads[+d.u])}
+  else if(d.u!=null){useImg(uploads[+d.u])}
   else if(d.bg){snap();S.bg=d.bg;render();panel('bg')}
 });
 $('pan').addEventListener('input',ev=>{
-  if(ev.target.id==='pci'){pick=ev.target.value;document.querySelectorAll('.shg path').forEach(p=>p.setAttribute('fill',pick))}
+  if(ev.target.id==='pci'){pick=ev.target.value;if(tab==='el')$('elbody').innerHTML=elPanelBody(elQ)}
   if(ev.target.id==='bgi'){snapOnce('bg');S.bg=ev.target.value;render()}
 });
 $('pan').addEventListener('change',ev=>{if(ev.target.id==='fi'){takeFiles([...ev.target.files],false);ev.target.value=''}});
@@ -647,43 +810,295 @@ function wrapLines(g,text,w){
   return out;
 }
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
-async function exportPNG(){
-  const fs=e=>`${e.italic?'italic ':''}${e.bold?700:400} ${e.size}px '${e.font}'`;
-  await Promise.all(S.els.filter(e=>e.type==='text').map(e=>document.fonts.load(fs(e),e.text).catch(()=>{})));
-  const c=document.createElement('canvas');c.width=S.w;c.height=S.h;const g=c.getContext('2d');
-  g.fillStyle=S.bg;g.fillRect(0,0,S.w,S.h);
-  for(const e of S.els){
-    g.save();g.globalAlpha=e.opacity;
-    if(e.type==='shape'){g.translate(e.x,e.y);g.scale(e.w/100,e.h/100);g.fillStyle=e.fill;g.fill(new Path2D(SH[e.shape]))}
+/* ===== แชร์ & ดาวน์โหลด ===== */
+const fontOf=e=>`${e.italic?'italic ':''}${e.bold?700:400} ${e.size}px '${e.font}'`;
+async function renderCanvas(P,sc=1){
+  await Promise.all(P.els.filter(e=>e.type==='text').map(e=>document.fonts.load(fontOf(e),e.text).catch(()=>{})));
+  const c=document.createElement('canvas');c.width=Math.round(P.w*sc);c.height=Math.round(P.h*sc);const g=c.getContext('2d');
+  g.scale(sc,sc);g.fillStyle=P.bg;g.fillRect(0,0,P.w,P.h);
+  for(const e of P.els){
+    g.save();g.globalAlpha=e.opacity==null?1:e.opacity;
+    if(e.type==='shape'){g.translate(e.x,e.y);if(!rrOn(e))g.scale(e.w/100,e.h/100);g.fillStyle=e.fill;g.fill(new Path2D(shPath(e)))}
     else if(e.type==='svg'){const im=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgOf(e)));if(im)g.drawImage(im,e.x,e.y,e.w,e.h)}
     else if(e.type==='img'){const im=await loadImg(e.src);if(im)g.drawImage(im,e.x,e.y,e.w,e.h)}
+    else if(e.type==='frame'){await drawFrame(g,e)}
     else{
-      g.font=fs(e);g.fillStyle=e.color;g.textBaseline='middle';g.textAlign=e.align;
+      g.font=fontOf(e);g.fillStyle=e.color;g.textBaseline='middle';g.textAlign=e.align;
       const lh=e.size*1.2,ax=e.align==='left'?e.x:e.align==='right'?e.x+e.w:e.x+e.w/2;
       wrapLines(g,e.text,e.w).forEach((l,i)=>g.fillText(l,ax,e.y+lh*i+lh/2));
     }
     g.restore();
   }
-  return c.toDataURL('image/png');
+  return c;
 }
-$('dlb').addEventListener('click',async()=>{
-  const b=$('dlb');b.disabled=true;
+function svgDoc(P){
+  const m=document.createElement('canvas').getContext('2d');
+  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const out=[`<rect width="${P.w}" height="${P.h}" fill="${esc(P.bg)}"/>`];
+  for(const e of P.els){
+    const op=e.opacity==null?1:e.opacity;
+    if(e.type==='shape')out.push(`<path transform="translate(${e.x} ${e.y})${rrOn(e)?'':` scale(${e.w/100} ${e.h/100})`}" d="${shPath(e)}" fill="${esc(e.fill)}" opacity="${op}"/>`);
+    else if(e.type==='svg'){const inner=svgOf(e).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');out.push(`<svg x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" opacity="${op}">${inner}</svg>`)}
+    else if(e.type==='frame')out.push(frameSvg(e,op));
+    else if(e.type==='img')out.push(`<image x="${e.x}" y="${e.y}" width="${e.w}" height="${e.h}" preserveAspectRatio="none" href="${esc(e.src)}" opacity="${op}"/>`);
+    else{
+      m.font=fontOf(e);const lh=e.size*1.2;
+      const anchor=e.align==='left'?'start':e.align==='right'?'end':'middle';
+      const ax=e.align==='left'?e.x:e.align==='right'?e.x+e.w:e.x+e.w/2;
+      wrapLines(m,e.text,e.w).forEach((l,i)=>out.push(`<text x="${ax}" y="${e.y+lh*i+lh/2}" font-family="${esc(e.font)}, sans-serif" font-size="${e.size}" font-weight="${e.bold?700:400}" font-style="${e.italic?'italic':'normal'}" fill="${esc(e.color)}" text-anchor="${anchor}" dominant-baseline="central" opacity="${op}">${esc(l)}</text>`));
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${P.w}" height="${P.h}" viewBox="0 0 ${P.w} ${P.h}">${out.join('')}</svg>`;
+}
+function fitCanvasTo(c,W,H){const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,W,H);const k=Math.min(W/c.width,H/c.height);const w=c.width*k,h=c.height*k;g.drawImage(c,(W-w)/2,(H-h)/2,w,h);return o}
+function stackCanvases(cs){const W=Math.max(...cs.map(c=>c.width)),H=cs.reduce((a,c)=>a+c.height,0);const o=document.createElement('canvas');o.width=W;o.height=H;const g=o.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,W,H);let y=0;for(const c of cs){g.drawImage(c,(W-c.width)/2,y);y+=c.height}return o}
+const toBlob=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
+const baseName=()=>((S.name||'').replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'design');
+
+/* ไลบรารีที่คัดลอกมาไว้ในเว็บเอง (ไม่พึ่ง CDN) */
+const VEND={jspdf:'assets/vendor/jspdf.umd.min.js',pptx:'assets/vendor/pptxgen.bundle.js',zip:'assets/vendor/jszip.min.js'};
+const vendLoaded={};
+function needScript(k){
+  if(!vendLoaded[k])vendLoaded[k]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=VEND[k];s.onload=res;s.onerror=()=>rej(new Error('โหลดไลบรารีไม่สำเร็จ'));document.head.append(s)});
+  return vendLoaded[k];
+}
+
+/* ขอสิทธิ์บันทึกไฟล์ตั้งแต่เปิดหน้า (บนอาร์ติแฟกต์ของ Claude ต้องประกาศ downloads ไว้ก่อน) */
+const XDL=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+async function saveBlob(blob,name){
+  const dl=await Promise.race([XDL,new Promise(r=>setTimeout(()=>r(undefined),4000))]);
+  if(dl){await dl.save({filename:name,data:blob});return}
+  if(dl===null&&/claude/.test(location.hostname))throw new Error('หน้านี้บันทึกไฟล์ไม่ได้ ให้เปิดจากลิงก์เว็บจริง lamunstudio.github.io');
+  const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+async function saveZip(files,name){
+  await needScript('zip');
+  const z=new window.JSZip();for(const [n,b] of files)z.file(n,b);
+  await saveBlob(await z.generateAsync({type:'blob'}),name);
+}
+
+/* เลือกหน้าที่จะดาวน์โหลด */
+function pickPages(){
+  const P=pgs();const mode=document.querySelector('input[name=pg]:checked').value;
+  if(mode==='cur')return [S.pi];
+  if(mode==='all')return P.map((_,i)=>i);
+  const set=new Set();
+  for(const part of ($('sh-custom').value||'').split(',')){
+    const t=part.trim();if(!t)continue;
+    const m=t.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){for(let i=+m[1];i<=+m[2];i++)set.add(i-1)}
+    else if(/^\d+$/.test(t))set.add(+t-1);
+  }
+  const r=[...set].filter(i=>i>=0&&i<P.length).sort((a,b)=>a-b);
+  if(!r.length)throw new Error('ระบุหน้าไม่ถูกต้อง เช่น 1,3-4');
+  return r;
+}
+
+const DL_FMTS=[
+ ['pdf','PDF','แนะนำ · หลายหน้าในไฟล์เดียว'],
+ ['pptx','PPTX','พรีเซนต์ PowerPoint'],
+ ['mp4','วิดีโอ','MP4 หรือ WebM ตามเบราว์เซอร์ (หน้าละ 3 วินาที)'],
+ ['jpg','JPG','ภาพ ไฟล์เล็ก'],
+ ['png','PNG','ภาพคมชัด'],
+ ['svg','SVG','ภาพเวกเตอร์ ขยายได้ไม่แตก'],
+ ['gif','GIF','ภาพเคลื่อนไหว หน้าละ 2 วินาที'],
+ ['webp','WebP','ภาพสำหรับเว็บ ไฟล์เล็ก'],
+];
+$('sh-fmts').innerHTML=DL_FMTS.map(([v,t,d],i)=>`<label class="fc"><input type="radio" name="fmt" value="${v}"${i?'':' checked'}><b>${t}</b><small>${d}</small></label>`).join('');
+
+async function runDownload(){
+  const fmt=document.querySelector('input[name=fmt]:checked').value;
+  const sc=+$('sh-preset').value,sep=$('sh-sep').checked;
+  const msg=$('sh-msg'),btn=$('sh-go');
+  btn.disabled=true;msg.textContent='กำลังสร้างไฟล์...';
   try{
-    const url=await exportPNG();
-    $('pv').src=url;$('dlm').textContent='';
-    $('dl').showModal();
-  }finally{b.disabled=false}
+    commitPage();
+    const idx=pickPages(),P=pgs(),pages=idx.map(i=>P[i]),base=baseName();
+    if(fmt==='pdf'){
+      await needScript('jspdf');
+      const {jsPDF}=window.jspdf;let doc=null;
+      for(const p of pages){
+        const c=await renderCanvas(p,sc),o=p.w>p.h?'l':'p';
+        if(!doc)doc=new jsPDF({orientation:o,unit:'px',format:[p.w,p.h]});else doc.addPage([p.w,p.h],o);
+        doc.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,p.w,p.h);
+      }
+      await saveBlob(doc.output('blob'),base+'.pdf');
+    }
+    else if(fmt==='pptx'){
+      await needScript('pptx');
+      const PG=window.PptxGenJS||window.pptxgen;const pres=new PG();
+      const p0=pages[0],W=p0.w/96,H=p0.h/96;
+      pres.defineLayout({name:'LAMUN',width:W,height:H});pres.layout='LAMUN';
+      for(const p of pages){
+        const c=await renderCanvas(p,1),s=pres.addSlide();
+        const k=Math.min(W/(p.w/96),H/(p.h/96)),w=p.w/96*k,h=p.h/96*k;
+        s.addImage({data:c.toDataURL('image/png').replace(/^data:/,''),x:(W-w)/2,y:(H-h)/2,w,h});
+      }
+      await saveBlob(await pres.write({outputType:'blob'}),base+'.pptx');
+    }
+    else if(fmt==='png'||fmt==='jpg'||fmt==='webp'){
+      const type={png:'image/png',jpg:'image/jpeg',webp:'image/webp'}[fmt];
+      const canv=[];for(const p of pages)canv.push(await renderCanvas(p,sc));
+      if(canv.length===1){await saveBlob(await toBlob(canv[0],type,0.92),base+'.'+fmt)}
+      else if(!sep){await saveBlob(await toBlob(stackCanvases(canv),type,0.92),base+'.'+fmt)}
+      else{
+        const files=[];
+        for(let i=0;i<canv.length;i++)files.push([`${base}-${idx[i]+1}.${fmt}`,await toBlob(canv[i],type,0.92)]);
+        await saveZip(files,base+'-หน้า.zip');
+      }
+    }
+    else if(fmt==='svg'){
+      const docs=pages.map(p=>svgDoc(p));
+      if(docs.length===1)await saveBlob(new Blob([docs[0]],{type:'image/svg+xml'}),base+'.svg');
+      else await saveZip(docs.map((d,i)=>[`${base}-${idx[i]+1}.svg`,new Blob([d],{type:'image/svg+xml'})]),base+'-หน้า.zip');
+    }
+    else if(fmt==='gif'){
+      const G=await import('./assets/vendor/gifenc.esm.js');
+      const W=Math.min(960,pages[0].w),k=W/pages[0].w,H=Math.round(pages[0].h*k);
+      const enc=G.GIFEncoder();
+      for(let i=0;i<pages.length;i++){
+        msg.textContent=`กำลังสร้าง GIF ${i+1}/${pages.length}`;
+        const f=fitCanvasTo(await renderCanvas(pages[i],k),W,H);
+        const d=f.getContext('2d').getImageData(0,0,W,H).data;
+        const pal=G.quantize(d,256),ix=G.applyPalette(d,pal);
+        enc.writeFrame(ix,W,H,{palette:pal,delay:2000,repeat:0});
+      }
+      enc.finish();
+      await saveBlob(new Blob([enc.bytes()],{type:'image/gif'}),base+'.gif');
+    }
+    else if(fmt==='mp4'){
+      const mime=['video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+      if(!mime)throw new Error('เบราว์เซอร์นี้ไม่รองรับการบันทึกวิดีโอ');
+      const W0=Math.min(1280,pages[0].w),k=W0/pages[0].w;
+      const W=W0-W0%2,H=Math.round(pages[0].h*k)-Math.round(pages[0].h*k)%2;
+      const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cg=cv.getContext('2d');
+      const chunks=[],rec=new MediaRecorder(cv.captureStream(30),{mimeType:mime});
+      rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      const stopped=new Promise(r=>rec.onstop=r);
+      rec.start(250);
+      for(let i=0;i<pages.length;i++){
+        msg.textContent=`กำลังบันทึกหน้า ${i+1}/${pages.length}`;
+        const f=fitCanvasTo(await renderCanvas(pages[i],k),W,H),end=performance.now()+3000;
+        while(performance.now()<end){cg.drawImage(f,0,0);await new Promise(r=>setTimeout(r,33))}
+      }
+      rec.stop();await stopped;
+      await saveBlob(new Blob(chunks,{type:mime.split(';')[0]}),base+(mime.startsWith('video/mp4')?'.mp4':'.webm'));
+    }
+    msg.textContent='ดาวน์โหลดเสร็จแล้ว';
+  }catch(err){
+    msg.textContent=err&&err.code==='declined'?'ยกเลิกการบันทึก':'ดาวน์โหลดไม่สำเร็จ: '+(err&&err.message||err);
+  }finally{btn.disabled=false}
+}
+
+/* ลิงก์แชร์: ทั้งงานอยู่ในลิงก์ (#d=...) ไม่ต้องมีเซิร์ฟเวอร์ */
+function b64url(s){const b=new TextEncoder().encode(s);let t='';for(let i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64url(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new TextDecoder().decode(u)}
+function shareUrl(){commitPage();return location.href.split('#')[0]+'#d='+b64url(JSON.stringify({v:1,n:S.name,a:S.access||'private',pages:pgs()}))}
+function readShareHash(){
+  if(!location.hash.startsWith('#d='))return null;
+  try{
+    const p=JSON.parse(unb64url(location.hash.slice(3)));
+    if(!p||!Array.isArray(p.pages)||!p.pages.length)return null;
+    const pg=p.pages.map(q=>({bg:q.bg,els:(q.els||[]).map(e=>({...e,id:nid()})),w:q.w,h:q.h}));
+    return {S:{name:p.n||'งานที่แชร์มา',w:pg[0].w,h:pg[0].h,bg:pg[0].bg,els:pg[0].els,pages:pg,pi:0,access:p.a||'private'},uploads:[]};
+  }catch(_){return null}
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(_){
+    const ta=document.createElement('textarea');ta.value=t;document.body.append(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(__){}ta.remove();return ok;
+  }
+}
+/* ไอคอนแอปที่แชร์ไป: โลโก้ CC0 จาก simple-icons, ไอคอนทั่วไปวาดเอง */
+const BRAND={"gm": {"p": "M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z", "c": "#EA4335"}, "ln": {"p": "M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314", "c": "#00C300"}, "wa": {"p": "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z", "c": "#25D366"}, "fb": {"p": "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z", "c": "#0866FF"}, "x": {"p": "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z", "c": "#000000"}, "tg": {"p": "M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z", "c": "#26A5E4"}};
+const SHARE_ITEMS=[
+ {k:'dl',t:'ดาวน์โหลด',g:'M12 3v12m0 0-5-5m5 5 5-5M4 20h16',bg:'#2d6a4f',free:true},
+ {k:'pres',t:'พรีเซนต์',g:'M8 5v14l11-7z',fill:true,bg:'#ff5a36',free:true},
+ {k:'full',t:'พรีเซนต์เต็มจอ',g:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',bg:'#ff5a36',free:true},
+ {k:'pptx',t:'PPTX (อัปโหลดเอง)',L:'P',bg:'#d24726',free:true},
+ {k:'embed',t:'ฝังเว็บไซต์',g:'M8 8l-4 4 4 4M16 8l4 4-4 4M14 4l-4 16',bg:'#264653'},
+ {k:'mail',t:'อีเมล',g:'M3 6h18v12H3zM3 7l9 6 9-6',bg:'#6d28d9'},
+ {k:'gmail',t:'Gmail',brand:'gm'},
+ {k:'line',t:'LINE',brand:'ln'},
+ {k:'wa',t:'WhatsApp',brand:'wa'},
+ {k:'fb',t:'Facebook',brand:'fb'},
+ {k:'x',t:'X',brand:'x'},
+ {k:'in',t:'LinkedIn',L:'in',bg:'#0a66c2'},
+ {k:'tg',t:'Telegram',brand:'tg'},
+];
+const shIco=it=>{
+  if(it.brand){const b=BRAND[it.brand];return `<i class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${b.p}" fill="${b.c}"/></svg></i>`}
+  if(it.g)return `<i style="background:${it.bg}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${it.g}" ${it.fill?'fill="#fff"':'fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'}/></svg></i>`;
+  return `<i style="background:${it.bg}">${it.L}</i>`;
+};
+$('sh-grid').innerHTML=SHARE_ITEMS.map(it=>`<button data-k="${it.k}"${it.free?'':' data-link'}>${shIco(it)}${it.t}</button>`).join('');
+
+function shRender(){
+  const priv=(S.access||'private')==='private';
+  const url=shareUrl(),tooBig=url.length>60000;
+  $('sh-acc').value=S.access||'private';
+  $('sh-link').value=priv?'':(tooBig?'งานใหญ่เกินไปสำหรับลิงก์ (รูปภาพมาก) ให้ใช้การดาวน์โหลดแทน':url);
+  $('sh-copy').disabled=priv||tooBig;
+  $('sh-send').disabled=priv;
+  $('sh-acct').textContent=priv
+    ?'ตอนนี้มีแค่คุณที่เปิดงานนี้ได้ เปลี่ยนเป็น "ทุกคนที่มีลิงก์" เพื่อคัดลอกลิงก์หรือแชร์'
+    :'ผู้ที่ได้รับลิงก์จะเปิดสำเนาในเบราว์เซอร์ของตัวเอง แก้ไขได้ โดยไม่กระทบงานต้นฉบับของคุณ';
+  document.querySelectorAll('#sh-grid button[data-link]').forEach(b=>b.disabled=priv);
+}
+function shSetTab(t){
+  document.querySelectorAll('#sh .shtabs [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('t-share').hidden=t!=='share';$('t-dl').hidden=t!=='dl';
+}
+function openSh(tab){
+  commitPage();shSetTab(tab||'share');shRender();
+  $('sh-msg').textContent='';$('sh-embed').hidden=true;
+  $('sh').showModal();
+}
+async function shAct(k){
+  if(k==='dl'){shSetTab('dl');return}
+  if(k==='pptx'){document.querySelector('input[name=fmt][value=pptx]').checked=true;shSetTab('dl');return}
+  if(k==='pres'){$('sh').close();startShow();return}
+  if(k==='full'){
+    $('sh').close();startShow();const s=$('show');
+    try{const r=(s.requestFullscreen||s.webkitRequestFullscreen||(()=>{})).call(s);if(r&&r.catch)r.catch(()=>{})}catch(_){}
+    return;
+  }
+  const url=shareUrl(),t=encodeURIComponent(S.name||'Lamun Studio'),u=encodeURIComponent(url);
+  if(k==='embed'){
+    const ta=$('sh-embed');ta.hidden=false;
+    ta.value=`<iframe src="${url}" width="960" height="540" style="border:0" allowfullscreen></iframe>`;
+    const ok=await copyText(ta.value);$('sh-msg').textContent=ok?'คัดลอกโค้ดฝังแล้ว':'คัดลอกไม่ได้ ให้คัดลอกจากกล่องข้อความ';
+    return;
+  }
+  const go={
+    mail:`mailto:?subject=${t}&body=${u}`,
+    gmail:`https://mail.google.com/mail/?view=cm&su=${t}&body=${u}`,
+    line:`https://line.me/R/msg/text/?${t}%0A${u}`,
+    wa:`https://wa.me/?text=${t}%0A${u}`,
+    fb:`https://www.facebook.com/sharer/sharer.php?u=${u}`,
+    x:`https://twitter.com/intent/tweet?text=${t}&url=${u}`,
+    in:`https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+    tg:`https://t.me/share/url?url=${u}&text=${t}`,
+  }[k];
+  if(!go)return;
+  if(k==='mail')location.href=go;else window.open(go,'_blank','noopener');
+}
+
+$('dlb').addEventListener('click',()=>openSh('dl'));
+$('shb').addEventListener('click',()=>openSh('share'));
+$('shx').addEventListener('click',()=>$('sh').close());
+document.querySelectorAll('#sh .shtabs [data-t]').forEach(b=>b.addEventListener('click',()=>shSetTab(b.dataset.t)));
+$('sh-acc').addEventListener('change',()=>{S.access=$('sh-acc').value;save();shRender()});
+$('sh-copy').addEventListener('click',async()=>{const ok=await copyText(shareUrl());$('sh-msg').textContent=ok?'คัดลอกลิงก์แล้ว':'คัดลอกไม่ได้ ให้คัดลอกจากช่องลิงก์เอง'});
+$('sh-send').addEventListener('click',()=>{
+  const to=$('sh-mail').value.trim(),msg=$('sh-msg');
+  if(!to){msg.textContent='ใส่อีเมลผู้รับก่อน';return}
+  location.href=`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(S.name||'Lamun Studio')}&body=${encodeURIComponent(shareUrl())}`;
 });
-$('dla').addEventListener('click',async()=>{
-  const url=$('pv').src,name=((S.name||'').replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'design')+'.png',msg=$('dlm');
-  let dl=null;
-  if(window.claude&&window.claude.use){try{dl=await window.claude.use('downloads')}catch(_){}}
-  if(dl){
-    try{const bin=atob(url.split(',')[1]),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const blob=new Blob([u8],{type:'image/png'});await dl.save({filename:name,data:blob});msg.textContent='บันทึกไฟล์แล้ว'}
-    catch(err){msg.textContent=err&&err.code==='declined'?'ยกเลิกการบันทึก':'บันทึกไม่ได้ ให้คลิกขวาที่รูปแล้วเลือก "บันทึกรูปภาพ"'}
-  }else{const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}
-});
-$('dlc').addEventListener('click',()=>$('dl').close());
+$('sh-grid').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b&&!b.disabled)shAct(b.dataset.k)});
+document.querySelectorAll('input[name=pg]').forEach(r=>r.addEventListener('change',()=>{$('sh-custom').disabled=document.querySelector('input[name=pg]:checked').value!=='custom'}));
+$('sh-go').addEventListener('click',runDownload);
 
 /* keyboard */
 addEventListener('keydown',ev=>{
@@ -700,12 +1115,14 @@ addEventListener('keydown',ev=>{
   if(mv){ev.preventDefault();snapOnce('mv'+e.id);e.x+=mv[0];e.y+=mv[1];place(e);save()}
 });
 
-const ICONS=[{"n": "เมฆ", "s": "<path d=\"M25 72a18 18 0 0 1 2-36 24 24 0 0 1 46-4 18 18 0 0 1 4 40z\" fill=\"{c}\"/>"}, {"n": "ดวงอาทิตย์", "s": "<circle cx=\"50\" cy=\"50\" r=\"22\" fill=\"{c}\"/><g stroke=\"{c}\" stroke-width=\"8\" stroke-linecap=\"round\"><path d=\"M50 8v12M50 80v12M8 50h12M80 50h12M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8\"/></g>"}, {"n": "พระจันทร์", "s": "<path d=\"M60 12a40 40 0 1 0 28 66A34 34 0 0 1 60 12z\" fill=\"{c}\"/>"}, {"n": "ดาวระยิบ", "s": "<path d=\"M50 4C54 38 62 46 96 50C62 54 54 62 50 96C46 62 38 54 4 50C38 46 46 38 50 4Z\" fill=\"{c}\"/>"}, {"n": "ดาว", "s": "<path d=\"M50 5L61 38H95L67 58L78 92L50 71L22 92L33 58L5 38H39Z\" fill=\"{c}\"/>"}, {"n": "สติกเกอร์ดาวเจาะ", "s": "<polygon points=\"50.0,4.0 57.6,16.9 70.0,8.6 71.2,23.4 86.0,21.3 80.6,35.2 94.8,39.8 84.0,50.0 94.8,60.2 80.6,64.8 86.0,78.7 71.2,76.6 70.0,91.4 57.6,83.1 50.0,96.0 42.4,83.1 30.0,91.4 28.8,76.6 14.0,78.7 19.4,64.8 5.2,60.2 16.0,50.0 5.2,39.8 19.4,35.2 14.0,21.3 28.8,23.4 30.0,8.6 42.4,16.9\" fill=\"{c}\"/>"}, {"n": "หัวใจ", "s": "<path d=\"M50 88L12 50C0 36 6 14 26 12C37 11 46 19 50 27C54 19 63 11 74 12C94 14 100 36 88 50Z\" fill=\"{c}\"/>"}, {"n": "ใบไม้", "s": "<path d=\"M15 85C10 40 40 12 88 12C90 60 60 90 15 85Z\" fill=\"{c}\"/><path d=\"M22 80L70 30\" stroke=\"#ffffff\" stroke-width=\"4\" fill=\"none\"/>"}, {"n": "ดอกไม้", "s": "<circle cx=\"50.0\" cy=\"28.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"69.1\" cy=\"39.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"69.1\" cy=\"61.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"50.0\" cy=\"72.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"30.9\" cy=\"61.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"30.9\" cy=\"39.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"50\" cy=\"50\" r=\"13\" fill=\"#ffffff\"/>"}, {"n": "ต้นไม้", "s": "<rect x=\"44\" y=\"60\" width=\"12\" height=\"32\" fill=\"{c}\"/><circle cx=\"50\" cy=\"40\" r=\"30\" fill=\"{c}\"/>"}, {"n": "ภูเขา", "s": "<path d=\"M0 90L35 30L55 60L70 40L100 90Z\" fill=\"{c}\"/>"}, {"n": "คลื่น", "s": "<path d=\"M0 60C15 40 30 40 45 60S75 80 100 60V100H0Z\" fill=\"{c}\"/>"}, {"n": "หยดน้ำ", "s": "<path d=\"M50 6C50 6 18 46 18 66A32 32 0 0 0 82 66C82 46 50 6 50 6Z\" fill=\"{c}\"/>"}, {"n": "สายฟ้า", "s": "<path d=\"M58 4L20 56H46L38 96L82 40H56Z\" fill=\"{c}\"/>"}, {"n": "ลูกศร", "s": "<path d=\"M5 40H60V15L95 50L60 85V60H5Z\" fill=\"{c}\"/>"}, {"n": "เส้นโค้งชี้", "s": "<path d=\"M8 70C30 30 60 30 80 60\" stroke=\"{c}\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M68 56L84 66L72 80\" stroke=\"{c}\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"}, {"n": "ติ๊กถูก", "s": "<circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"{c}\"/><path d=\"M28 52l15 15 30-32\" stroke=\"#ffffff\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"}, {"n": "กากบาท", "s": "<circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"{c}\"/><path d=\"M34 34L66 66M66 34L34 66\" stroke=\"#ffffff\" stroke-width=\"10\" stroke-linecap=\"round\"/>"}, {"n": "ป้ายแชท", "s": "<path d=\"M10 20H90V66H30L12 84V66H10Z\" fill=\"{c}\"/><circle cx=\"34\" cy=\"43\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"43\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"66\" cy=\"43\" r=\"6\" fill=\"#ffffff\"/>"}, {"n": "หมุดสถานที่", "s": "<path d=\"M50 92C30 65 20 50 20 36A30 30 0 0 1 80 36C80 50 70 65 50 92Z\" fill=\"{c}\"/><circle cx=\"50\" cy=\"36\" r=\"11\" fill=\"#ffffff\"/>"}, {"n": "จดหมาย", "s": "<rect x=\"8\" y=\"22\" width=\"84\" height=\"56\" rx=\"6\" fill=\"{c}\"/><path d=\"M10 26L50 56L90 26\" stroke=\"#ffffff\" stroke-width=\"5\" fill=\"none\"/>"}, {"n": "โน้ตเพลง", "s": "<path d=\"M38 20L82 10V70\" stroke=\"{c}\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"28\" cy=\"75\" r=\"14\" fill=\"{c}\"/><circle cx=\"72\" cy=\"66\" r=\"14\" fill=\"{c}\"/>"}, {"n": "กล้อง", "s": "<rect x=\"8\" y=\"28\" width=\"84\" height=\"56\" rx=\"10\" fill=\"{c}\"/><rect x=\"34\" y=\"18\" width=\"32\" height=\"14\" rx=\"4\" fill=\"{c}\"/><circle cx=\"50\" cy=\"56\" r=\"18\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"56\" r=\"10\" fill=\"{c}\"/>"}, {"n": "กล่องของขวัญ", "s": "<rect x=\"12\" y=\"38\" width=\"76\" height=\"52\" fill=\"{c}\"/><rect x=\"8\" y=\"26\" width=\"84\" height=\"16\" fill=\"{c}\"/><rect x=\"45\" y=\"26\" width=\"10\" height=\"64\" fill=\"#ffffff\"/>"}, {"n": "มงกุฎ", "s": "<path d=\"M8 74L16 34L36 52L50 22L64 52L84 34L92 74Z\" fill=\"{c}\"/><rect x=\"8\" y=\"78\" width=\"84\" height=\"10\" fill=\"{c}\"/>"}, {"n": "ริบบิ้น", "s": "<path d=\"M4 28H96V72H4L16 50Z\" fill=\"{c}\"/>"}, {"n": "เหรียญตรา", "s": "<circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"{c}\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/>"}, {"n": "แก้วกาแฟ", "s": "<path d=\"M18 36H72V66A22 22 0 0 1 50 88H40A22 22 0 0 1 18 66Z\" fill=\"{c}\"/><path d=\"M72 44H82A12 12 0 0 1 82 68H72\" stroke=\"{c}\" stroke-width=\"7\" fill=\"none\"/>"}, {"n": "เค้ก", "s": "<rect x=\"12\" y=\"50\" width=\"76\" height=\"34\" rx=\"4\" fill=\"{c}\"/><rect x=\"12\" y=\"36\" width=\"76\" height=\"16\" rx=\"4\" fill=\"{c}\"/><rect x=\"47\" y=\"18\" width=\"6\" height=\"18\" fill=\"{c}\"/><path d=\"M50 6l5 10h-10z\" fill=\"{c}\"/>"}, {"n": "ธง", "s": "<rect x=\"18\" y=\"8\" width=\"8\" height=\"88\" fill=\"{c}\"/><path d=\"M26 12H84L72 34L84 56H26Z\" fill=\"{c}\"/>"}, {"n": "ที่คั่นหนังสือ", "s": "<path d=\"M24 6H76V94L50 74L24 94Z\" fill=\"{c}\"/>"}, {"n": "ถ้วยรางวัล", "s": "<path d=\"M26 12H74V40A24 24 0 0 1 26 40Z\" fill=\"{c}\"/><path d=\"M26 20H10A14 14 0 0 0 26 40M74 20H90A14 14 0 0 1 74 40\" stroke=\"{c}\" stroke-width=\"6\" fill=\"none\"/><rect x=\"44\" y=\"60\" width=\"12\" height=\"18\" fill=\"{c}\"/><rect x=\"28\" y=\"78\" width=\"44\" height=\"12\" rx=\"3\" fill=\"{c}\"/>"}, {"n": "จรวด", "s": "<path d=\"M50 4C68 20 72 48 66 70H34C28 48 32 20 50 4Z\" fill=\"{c}\"/><circle cx=\"50\" cy=\"40\" r=\"8\" fill=\"#ffffff\"/><path d=\"M34 60L18 76V56ZM66 60L82 76V56ZM40 70L44 90H56L60 70Z\" fill=\"{c}\"/>"}, {"n": "เครื่องบินกระดาษ", "s": "<path d=\"M4 46L96 8L70 92L48 66L36 80V58L80 22L30 52Z\" fill=\"{c}\"/>"}, {"n": "บ้าน", "s": "<path d=\"M50 6L94 44H82V94H18V44H6Z\" fill=\"{c}\"/><rect x=\"40\" y=\"62\" width=\"20\" height=\"32\" fill=\"#ffffff\"/>"}, {"n": "กราฟแท่ง", "s": "<rect x=\"12\" y=\"56\" width=\"16\" height=\"32\" fill=\"{c}\"/><rect x=\"38\" y=\"36\" width=\"16\" height=\"52\" fill=\"{c}\"/><rect x=\"64\" y=\"16\" width=\"16\" height=\"72\" fill=\"{c}\"/>"}, {"n": "นาฬิกา", "s": "<circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"{c}\"/><path d=\"M50 22V52L68 64\" stroke=\"#ffffff\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "กุญแจ", "s": "<path d=\"M30 44V32A20 20 0 0 1 70 32V44\" stroke=\"{c}\" stroke-width=\"9\" fill=\"none\"/><rect x=\"18\" y=\"42\" width=\"64\" height=\"50\" rx=\"8\" fill=\"{c}\"/>"}, {"n": "กระดิ่ง", "s": "<path d=\"M50 8C32 8 26 24 26 42V64L16 76H84L74 64V42C74 24 68 8 50 8Z\" fill=\"{c}\"/><circle cx=\"50\" cy=\"86\" r=\"8\" fill=\"{c}\"/>"}, {"n": "โล่", "s": "<path d=\"M50 6L88 18V48C88 72 70 88 50 96C30 88 12 72 12 48V18Z\" fill=\"{c}\"/>"}, {"n": "ปลา", "s": "<ellipse cx=\"46\" cy=\"50\" rx=\"34\" ry=\"22\" fill=\"{c}\"/><path d=\"M76 50L96 30V70Z\" fill=\"{c}\"/><circle cx=\"32\" cy=\"45\" r=\"5\" fill=\"#ffffff\"/>"}, {"n": "จุดตกแต่ง", "s": "<circle cx=\"20\" cy=\"20\" r=\"7\" fill=\"{c}\"/><circle cx=\"20\" cy=\"50\" r=\"7\" fill=\"{c}\"/><circle cx=\"20\" cy=\"80\" r=\"7\" fill=\"{c}\"/><circle cx=\"50\" cy=\"20\" r=\"7\" fill=\"{c}\"/><circle cx=\"50\" cy=\"50\" r=\"7\" fill=\"{c}\"/><circle cx=\"50\" cy=\"80\" r=\"7\" fill=\"{c}\"/><circle cx=\"80\" cy=\"20\" r=\"7\" fill=\"{c}\"/><circle cx=\"80\" cy=\"50\" r=\"7\" fill=\"{c}\"/><circle cx=\"80\" cy=\"80\" r=\"7\" fill=\"{c}\"/>"}, {"n": "วงแหวน", "s": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"{c}\" stroke-width=\"12\"/>"}, {"n": "กรอบ", "s": "<path d=\"M6 6H94V94H6Z M18 18V82H82V18Z\" fill=\"{c}\" fill-rule=\"evenodd\"/>"}, {"n": "ขีดเส้นใต้", "s": "<path d=\"M4 60C30 40 60 80 96 36\" stroke=\"{c}\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "ผีเสื้อ", "s": "<ellipse cx=\"30\" cy=\"38\" rx=\"22\" ry=\"26\" fill=\"{c}\"/><ellipse cx=\"70\" cy=\"38\" rx=\"22\" ry=\"26\" fill=\"{c}\"/><ellipse cx=\"32\" cy=\"72\" rx=\"14\" ry=\"16\" fill=\"{c}\"/><ellipse cx=\"68\" cy=\"72\" rx=\"14\" ry=\"16\" fill=\"{c}\"/><rect x=\"47\" y=\"24\" width=\"6\" height=\"58\" rx=\"3\" fill=\"{c}\"/>"}, {"n": "ดาวหาง", "s": "<circle cx=\"68\" cy=\"34\" r=\"20\" fill=\"{c}\"/><path d=\"M52 44L6 92L14 96L60 52Z\" fill=\"{c}\" opacity=\".6\"/><path d=\"M42 58L16 84L22 90L48 64Z\" fill=\"{c}\" opacity=\".35\"/>"}, {"n": "ฟองสบู่", "s": "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"{c}\" stroke-width=\"6\"/><path d=\"M28 36A26 26 0 0 1 42 24\" stroke=\"{c}\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "เต่า", "s": "<ellipse cx=\"50\" cy=\"52\" rx=\"36\" ry=\"24\" fill=\"{c}\"/><circle cx=\"50\" cy=\"26\" r=\"11\" fill=\"{c}\"/><rect x=\"22\" y=\"70\" width=\"10\" height=\"14\" rx=\"4\" fill=\"{c}\"/><rect x=\"68\" y=\"70\" width=\"10\" height=\"14\" rx=\"4\" fill=\"{c}\"/><path d=\"M36 46L64 46M50 36V60\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"/>"}, {"n": "ร่ม", "s": "<path d=\"M6 50A44 40 0 0 1 94 50Z\" fill=\"{c}\"/><path d=\"M50 50V84A8 8 0 0 0 66 84\" stroke=\"{c}\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "ไอศกรีม", "s": "<circle cx=\"50\" cy=\"34\" r=\"24\" fill=\"{c}\"/><circle cx=\"34\" cy=\"46\" r=\"16\" fill=\"{c}\"/><circle cx=\"66\" cy=\"46\" r=\"16\" fill=\"{c}\"/><path d=\"M36 52L50 94L64 52Z\" fill=\"{c}\" opacity=\".7\"/>"}, {"n": "ส้ม", "s": "<circle cx=\"50\" cy=\"56\" r=\"36\" fill=\"{c}\"/><path d=\"M50 22C52 12 60 8 70 10\" stroke=\"#16a34a\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"64\" cy=\"18\" rx=\"12\" ry=\"7\" fill=\"#16a34a\" transform=\"rotate(-20 64 18)\"/>"}, {"n": "แอปเปิ้ล", "s": "<path d=\"M50 32C36 22 8 26 10 58C12 84 32 96 42 90C46 88 54 88 58 90C68 96 88 84 90 58C92 26 64 22 50 32Z\" fill=\"{c}\"/><path d=\"M50 30C50 20 52 12 60 6\" stroke=\"#7c2d12\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"68\" cy=\"12\" rx=\"11\" ry=\"6\" fill=\"#16a34a\" transform=\"rotate(-25 68 12)\"/>"}, {"n": "ชามข้าว", "s": "<path d=\"M8 44H92A42 42 0 0 1 8 44Z\" fill=\"{c}\"/><rect x=\"30\" y=\"80\" width=\"40\" height=\"8\" rx=\"4\" fill=\"{c}\"/><path d=\"M30 26Q50 6 70 26\" stroke=\"{c}\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "แมว", "s": "<path d=\"M16 44L22 12L42 30H58L78 12L84 44C88 60 80 86 50 86C20 86 12 60 16 44Z\" fill=\"{c}\"/><circle cx=\"36\" cy=\"54\" r=\"5\" fill=\"#ffffff\"/><circle cx=\"64\" cy=\"54\" r=\"5\" fill=\"#ffffff\"/><path d=\"M46 66H54L50 71Z\" fill=\"#ffffff\"/>"}, {"n": "หมวกบัณฑิต", "s": "<path d=\"M50 14L96 36L50 58L4 36Z\" fill=\"{c}\"/><path d=\"M24 48V70C24 78 76 78 76 70V48L50 60Z\" fill=\"{c}\"/><path d=\"M86 40V66\" stroke=\"{c}\" stroke-width=\"4\"/><circle cx=\"86\" cy=\"70\" r=\"5\" fill=\"{c}\"/>"}, {"n": "เพชร", "s": "<path d=\"M24 20H76L94 40L50 90L6 40Z\" fill=\"{c}\"/><path d=\"M6 40H94M36 20L50 40L64 20M50 40V90\" stroke=\"#ffffff\" stroke-width=\"3\" fill=\"none\" opacity=\".7\"/>"}, {"n": "โคมไฟ", "s": "<path d=\"M30 16H70L84 60H16Z\" fill=\"{c}\"/><rect x=\"48\" y=\"60\" width=\"4\" height=\"22\" fill=\"{c}\"/><rect x=\"30\" y=\"80\" width=\"40\" height=\"8\" rx=\"4\" fill=\"{c}\"/><circle cx=\"50\" cy=\"48\" r=\"8\" fill=\"#ffffff\" opacity=\".8\"/>"}, {"n": "ลูกโป่ง", "s": "<ellipse cx=\"42\" cy=\"38\" rx=\"28\" ry=\"34\" fill=\"{c}\"/><path d=\"M38 72L42 78L46 72Z\" fill=\"{c}\"/><path d=\"M42 78C36 86 50 90 44 98\" stroke=\"{c}\" stroke-width=\"3\" fill=\"none\"/>"}, {"n": "ดอกกุหลาบ", "s": "<circle cx=\"50\" cy=\"44\" r=\"26\" fill=\"{c}\"/><circle cx=\"50\" cy=\"44\" r=\"14\" fill=\"#ffffff\" opacity=\".55\"/><path d=\"M50 70V96M50 84Q34 78 30 66\" stroke=\"#16a34a\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "สายรุ้ง", "s": "<path d=\"M6 70A44 44 0 0 1 94 70\" stroke=\"{c}\" stroke-width=\"10\" fill=\"none\"/><path d=\"M18 70A32 32 0 0 1 82 70\" stroke=\"#ffffff\" stroke-width=\"5\" fill=\"none\" opacity=\".6\"/><path d=\"M26 70A24 24 0 0 1 74 70\" stroke=\"{c}\" stroke-width=\"6\" fill=\"none\" opacity=\".5\"/>"}, {"n": "กระต่าย", "s": "<ellipse cx=\"50\" cy=\"62\" rx=\"28\" ry=\"24\" fill=\"{c}\"/><ellipse cx=\"38\" cy=\"22\" rx=\"8\" ry=\"22\" fill=\"{c}\"/><ellipse cx=\"62\" cy=\"22\" rx=\"8\" ry=\"22\" fill=\"{c}\"/><circle cx=\"42\" cy=\"58\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"58\" cy=\"58\" r=\"4\" fill=\"#ffffff\"/>"}, {"n": "นก", "s": "<ellipse cx=\"46\" cy=\"54\" rx=\"34\" ry=\"24\" fill=\"{c}\"/><circle cx=\"66\" cy=\"38\" r=\"14\" fill=\"{c}\"/><path d=\"M78 36L94 42L78 48Z\" fill=\"{c}\"/><circle cx=\"70\" cy=\"34\" r=\"3\" fill=\"#ffffff\"/><path d=\"M26 50Q40 36 54 50Z\" fill=\"#ffffff\" opacity=\".5\"/>"}, {"n": "ต้นคริสต์มาส", "s": "<path d=\"M50 6L72 36H64L84 60H16L36 36H28Z\" fill=\"{c}\"/><path d=\"M50 60L80 92H20Z\" fill=\"{c}\"/><rect x=\"44\" y=\"88\" width=\"12\" height=\"8\" fill=\"{c}\"/>"}, {"n": "ดาวหิมะ", "s": "<path d=\"M50 6V94M10 28L90 72M10 72L90 28\" stroke=\"{c}\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"10\" fill=\"{c}\"/>"}, {"n": "โทรศัพท์", "s": "<rect x=\"28\" y=\"6\" width=\"44\" height=\"88\" rx=\"10\" fill=\"{c}\"/><rect x=\"34\" y=\"18\" width=\"32\" height=\"56\" rx=\"3\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"50\" cy=\"84\" r=\"4\" fill=\"#ffffff\"/>"}, {"n": "เครื่องหมายอัศเจรีย์", "s": "<circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"{c}\"/><rect x=\"44\" y=\"20\" width=\"12\" height=\"40\" rx=\"6\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"74\" r=\"7\" fill=\"#ffffff\"/>"}, {"n": "ป้ายราคา", "s": "<path d=\"M10 28L56 28L90 50L56 72L10 72Z\" fill=\"{c}\"/><circle cx=\"24\" cy=\"50\" r=\"6\" fill=\"#ffffff\"/>"}, {"n": "ตั๋ว", "s": "<path d=\"M6 26H94V42A8 8 0 0 0 94 58V74H6V58A8 8 0 0 0 6 42Z\" fill=\"{c}\"/><path d=\"M68 30V70\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-dasharray=\"4 5\"/>"}, {"n": "ลูกบอล", "s": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"{c}\"/><path d=\"M8 50H92M50 8C30 30 30 70 50 92M50 8C70 30 70 70 50 92\" stroke=\"#ffffff\" stroke-width=\"4\" fill=\"none\" opacity=\".7\"/>"}, {"n": "แว่นตา", "s": "<circle cx=\"28\" cy=\"56\" r=\"20\" fill=\"none\" stroke=\"{c}\" stroke-width=\"8\"/><circle cx=\"72\" cy=\"56\" r=\"20\" fill=\"none\" stroke=\"{c}\" stroke-width=\"8\"/><path d=\"M48 54Q50 48 52 54M8 50L2 36M92 50L98 36\" stroke=\"{c}\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "หนังสือ", "s": "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" rx=\"6\" fill=\"{c}\"/><rect x=\"22\" y=\"12\" width=\"6\" height=\"76\" fill=\"#ffffff\" opacity=\".5\"/><path d=\"M36 32H76M36 46H76M36 60H66\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"/>"}, {"n": "ดินสอ", "s": "<path d=\"M70 8L92 30L36 86L12 92L18 68Z\" fill=\"{c}\"/><path d=\"M70 8L92 30L84 38L62 16Z\" fill=\"{c}\" opacity=\".7\"/><path d=\"M18 68L36 86L12 92Z\" fill=\"#ffffff\" opacity=\".8\"/>"}, {"n": "แปรงทาสี", "s": "<rect x=\"10\" y=\"66\" width=\"60\" height=\"16\" rx=\"8\" fill=\"{c}\"/><path d=\"M68 56H90V72H68Z\" fill=\"{c}\"/><path d=\"M54 66C60 40 72 36 92 40L90 56C70 52 64 56 62 66Z\" fill=\"{c}\" opacity=\".8\"/>"}, {"n": "ดาวเคราะห์", "s": "<circle cx=\"50\" cy=\"50\" r=\"28\" fill=\"{c}\"/><ellipse cx=\"50\" cy=\"50\" rx=\"46\" ry=\"12\" fill=\"none\" stroke=\"{c}\" stroke-width=\"6\" transform=\"rotate(-18 50 50)\"/>"}, {"n": "ก้อนหิน", "s": "<path d=\"M14 80C6 60 18 34 40 28C58 22 78 26 88 42C96 56 92 80 76 86C60 92 22 92 14 80Z\" fill=\"{c}\"/><path d=\"M36 50C42 44 50 44 56 50\" stroke=\"#ffffff\" stroke-width=\"3\" fill=\"none\" opacity=\".5\"/>"}, {"n": "ใบโคลเวอร์", "s": "<circle cx=\"34\" cy=\"34\" r=\"22\" fill=\"{c}\"/><circle cx=\"66\" cy=\"34\" r=\"22\" fill=\"{c}\"/><circle cx=\"34\" cy=\"66\" r=\"22\" fill=\"{c}\"/><circle cx=\"66\" cy=\"66\" r=\"22\" fill=\"{c}\"/><path d=\"M50 60V96\" stroke=\"{c}\" stroke-width=\"5\"/>"}, {"n": "รถยนต์", "s": "<path d=\"M8 62V48L24 30H66L86 48L92 52V62Z\" fill=\"{c}\"/><circle cx=\"28\" cy=\"66\" r=\"10\" fill=\"#ffffff\"/><circle cx=\"72\" cy=\"66\" r=\"10\" fill=\"#ffffff\"/><path d=\"M34 40H62L72 50H26Z\" fill=\"#ffffff\" opacity=\".6\"/>"}, {"n": "จักรยาน", "s": "<circle cx=\"24\" cy=\"66\" r=\"20\" fill=\"none\" stroke=\"{c}\" stroke-width=\"6\"/><circle cx=\"76\" cy=\"66\" r=\"20\" fill=\"none\" stroke=\"{c}\" stroke-width=\"6\"/><path d=\"M24 66L44 40H66L76 66M44 40L56 66H24\" stroke=\"{c}\" stroke-width=\"5\" fill=\"none\" stroke-linejoin=\"round\"/>"}, {"n": "ปลาวาฬ", "s": "<path d=\"M8 56C20 30 56 22 76 40L94 26L90 52L94 76L76 62C56 78 20 76 8 56Z\" fill=\"{c}\"/><circle cx=\"28\" cy=\"48\" r=\"4\" fill=\"#ffffff\"/>"}, {"n": "ดอกทานตะวัน", "s": "<circle cx=\"50\" cy=\"50\" r=\"18\" fill=\"#7c2d12\"/><path d=\"M50 4L56 22H44ZM50 96L56 78H44ZM4 50L22 44V56ZM96 50L78 44V56ZM16 16L30 26L22 34ZM84 84L70 74L78 66ZM84 16L74 30L66 22ZM16 84L30 74L22 66Z\" fill=\"{c}\"/>"}, {"n": "ไวน์แก้ว", "s": "<path d=\"M26 14H74Q76 50 50 56Q24 50 26 14Z\" fill=\"{c}\"/><rect x=\"47\" y=\"56\" width=\"6\" height=\"28\" fill=\"{c}\"/><rect x=\"32\" y=\"84\" width=\"36\" height=\"6\" rx=\"3\" fill=\"{c}\"/>"}, {"n": "ไฟฟ้าแรง", "s": "<path d=\"M60 4L24 54H48L40 96L78 42H52Z\" fill=\"{c}\" stroke=\"#ffffff\" stroke-width=\"2\"/>"}, {"n": "ประตูเปิด", "s": "<rect x=\"20\" y=\"8\" width=\"60\" height=\"84\" rx=\"4\" fill=\"{c}\"/><path d=\"M80 8L92 16V92L80 92Z\" fill=\"{c}\" opacity=\".6\"/><circle cx=\"62\" cy=\"52\" r=\"5\" fill=\"#ffffff\"/>"}, {"n": "กุ้ง", "s": "<path d=\"M68 30C84 40 88 60 76 74C66 86 44 88 34 76M34 76C22 62 26 44 40 36C52 30 58 36 50 46\" stroke=\"{c}\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"44\" r=\"4\" fill=\"#ffffff\"/><path d=\"M30 80L16 92M40 84L30 96\" stroke=\"{c}\" stroke-width=\"5\" stroke-linecap=\"round\"/>"}, {"n": "หมีน้อย", "s": "<circle cx=\"24\" cy=\"26\" r=\"14\" fill=\"{c}\"/><circle cx=\"76\" cy=\"26\" r=\"14\" fill=\"{c}\"/><circle cx=\"50\" cy=\"56\" r=\"36\" fill=\"{c}\"/><circle cx=\"38\" cy=\"50\" r=\"5\" fill=\"#1d1f27\"/><circle cx=\"62\" cy=\"50\" r=\"5\" fill=\"#1d1f27\"/><ellipse cx=\"50\" cy=\"63\" rx=\"12\" ry=\"9\" fill=\"#ffffff\"/><ellipse cx=\"50\" cy=\"59\" rx=\"4\" ry=\"3\" fill=\"#1d1f27\"/><path d=\"M42 68Q50 76 58 68\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"60\" r=\"4\" fill=\"#fb7185\" opacity=\".7\"/><circle cx=\"70\" cy=\"60\" r=\"4\" fill=\"#fb7185\" opacity=\".7\"/>"}, {"n": "เมฆยิ้ม", "s": "<path d=\"M22 72a18 18 0 0 1 2-36 26 26 0 0 1 48-6 20 20 0 0 1 8 42z\" fill=\"{c}\"/><circle cx=\"40\" cy=\"52\" r=\"4\" fill=\"#1d1f27\"/><circle cx=\"60\" cy=\"52\" r=\"4\" fill=\"#1d1f27\"/><path d=\"M44 60Q50 66 56 60\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "ดาวยิ้ม", "s": "<path d=\"M50 6L61 38H95L67 58L78 92L50 71L22 92L33 58L5 38H39Z\" fill=\"{c}\"/><circle cx=\"41\" cy=\"52\" r=\"3.5\" fill=\"#1d1f27\"/><circle cx=\"59\" cy=\"52\" r=\"3.5\" fill=\"#1d1f27\"/><path d=\"M43 60Q50 66 57 60\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "สตรอว์เบอร์รี่ยิ้ม", "s": "<path d=\"M50 92C26 80 10 62 14 40C18 20 36 14 50 20C64 14 82 20 86 40C90 62 74 80 50 92Z\" fill=\"{c}\"/><path d=\"M28 24L40 32L50 20L60 32L72 24L66 36H34Z\" fill=\"#16a34a\"/><circle cx=\"40\" cy=\"52\" r=\"3.5\" fill=\"#1d1f27\"/><circle cx=\"60\" cy=\"52\" r=\"3.5\" fill=\"#1d1f27\"/><path d=\"M43 62Q50 68 57 62\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "ลูกโอ๊กยิ้ม", "s": "<ellipse cx=\"50\" cy=\"62\" rx=\"32\" ry=\"30\" fill=\"{c}\"/><path d=\"M18 42H82V34Q82 20 50 20Q18 20 18 34Z\" fill=\"#92400e\"/><path d=\"M50 20V8\" stroke=\"#92400e\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"40\" cy=\"62\" r=\"3.5\" fill=\"#1d1f27\"/><circle cx=\"60\" cy=\"62\" r=\"3.5\" fill=\"#1d1f27\"/><path d=\"M43 72Q50 78 57 72\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "เทปกาว", "s": "<rect x=\"6\" y=\"36\" width=\"88\" height=\"28\" fill=\"{c}\" opacity=\".75\" transform=\"rotate(-8 50 50)\"/><path d=\"M10 40L90 34\" stroke=\"#ffffff\" stroke-width=\"2\" opacity=\".5\" transform=\"rotate(-8 50 50)\"/>"}, {"n": "คลิปหนีบกระดาษ", "s": "<path d=\"M34 86V26A16 16 0 0 1 66 26V74A10 10 0 0 1 46 74V32\" stroke=\"{c}\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"}, {"n": "เมฆพูด", "s": "<path d=\"M20 70a16 16 0 0 1 2-30 22 22 0 0 1 40-8 18 18 0 0 1 24 22 14 14 0 0 1-6 16H28Z\" fill=\"{c}\"/><path d=\"M30 80L26 94L42 82Z\" fill=\"{c}\"/>"}];
+const ICONS=[{"n": "เมฆ", "s": "<path d=\"M25 72a18 18 0 0 1 2-36 24 24 0 0 1 46-4 18 18 0 0 1 4 40z\" fill=\"{c}\"/>"}, {"n": "ดวงอาทิตย์", "s": "<circle cx=\"50\" cy=\"50\" r=\"22\" fill=\"{c}\"/><g stroke=\"{c}\" stroke-width=\"8\" stroke-linecap=\"round\"><path d=\"M50 8v12M50 80v12M8 50h12M80 50h12M19 19l8 8M73 73l8 8M81 19l-8 8M27 73l-8 8\"/></g>"}, {"n": "พระจันทร์", "s": "<path d=\"M60 12a40 40 0 1 0 28 66A34 34 0 0 1 60 12z\" fill=\"{c}\"/>"}, {"n": "ดาวระยิบ", "s": "<path d=\"M50 4C54 38 62 46 96 50C62 54 54 62 50 96C46 62 38 54 4 50C38 46 46 38 50 4Z\" fill=\"{c}\"/>"}, {"n": "ดาว", "s": "<path d=\"M50 5L61 38H95L67 58L78 92L50 71L22 92L33 58L5 38H39Z\" fill=\"{c}\"/>"}, {"n": "สติกเกอร์ดาวเจาะ", "s": "<polygon points=\"50.0,4.0 57.6,16.9 70.0,8.6 71.2,23.4 86.0,21.3 80.6,35.2 94.8,39.8 84.0,50.0 94.8,60.2 80.6,64.8 86.0,78.7 71.2,76.6 70.0,91.4 57.6,83.1 50.0,96.0 42.4,83.1 30.0,91.4 28.8,76.6 14.0,78.7 19.4,64.8 5.2,60.2 16.0,50.0 5.2,39.8 19.4,35.2 14.0,21.3 28.8,23.4 30.0,8.6 42.4,16.9\" fill=\"{c}\"/>"}, {"n": "หัวใจ", "s": "<path d=\"M50 88L12 50C0 36 6 14 26 12C37 11 46 19 50 27C54 19 63 11 74 12C94 14 100 36 88 50Z\" fill=\"{c}\"/>"}, {"n": "ใบไม้", "s": "<path d=\"M15 85C10 40 40 12 88 12C90 60 60 90 15 85Z\" fill=\"{c}\"/><path d=\"M22 80L70 30\" stroke=\"#ffffff\" stroke-width=\"4\" fill=\"none\"/>"}, {"n": "ดอกไม้", "s": "<circle cx=\"50.0\" cy=\"28.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"69.1\" cy=\"39.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"69.1\" cy=\"61.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"50.0\" cy=\"72.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"30.9\" cy=\"61.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"30.9\" cy=\"39.0\" r=\"18\" fill=\"{c}\"/><circle cx=\"50\" cy=\"50\" r=\"13\" fill=\"#ffffff\"/>"}, {"n": "ต้นไม้", "s": "<rect x=\"44\" y=\"60\" width=\"12\" height=\"32\" fill=\"{c}\"/><circle cx=\"50\" cy=\"40\" r=\"30\" fill=\"{c}\"/>"}, {"n": "ภูเขา", "s": "<path d=\"M0 90L35 30L55 60L70 40L100 90Z\" fill=\"{c}\"/>"}, {"n": "คลื่น", "s": "<path d=\"M0 60C15 40 30 40 45 60S75 80 100 60V100H0Z\" fill=\"{c}\"/>"}, {"n": "หยดน้ำ", "s": "<path d=\"M50 6C50 6 18 46 18 66A32 32 0 0 0 82 66C82 46 50 6 50 6Z\" fill=\"{c}\"/>"}, {"n": "สายฟ้า", "s": "<path d=\"M58 4L20 56H46L38 96L82 40H56Z\" fill=\"{c}\"/>"}, {"n": "ลูกศร", "s": "<path d=\"M5 40H60V15L95 50L60 85V60H5Z\" fill=\"{c}\"/>"}, {"n": "เส้นโค้งชี้", "s": "<path d=\"M8 70C30 30 60 30 80 60\" stroke=\"{c}\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M68 56L84 66L72 80\" stroke=\"{c}\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"}, {"n": "ติ๊กถูก", "s": "<circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"{c}\"/><path d=\"M28 52l15 15 30-32\" stroke=\"#ffffff\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"}, {"n": "กากบาท", "s": "<circle cx=\"50\" cy=\"50\" r=\"45\" fill=\"{c}\"/><path d=\"M34 34L66 66M66 34L34 66\" stroke=\"#ffffff\" stroke-width=\"10\" stroke-linecap=\"round\"/>"}, {"n": "ป้ายแชท", "s": "<path d=\"M10 20H90V66H30L12 84V66H10Z\" fill=\"{c}\"/><circle cx=\"34\" cy=\"43\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"43\" r=\"6\" fill=\"#ffffff\"/><circle cx=\"66\" cy=\"43\" r=\"6\" fill=\"#ffffff\"/>"}, {"n": "หมุดสถานที่", "s": "<path d=\"M50 92C30 65 20 50 20 36A30 30 0 0 1 80 36C80 50 70 65 50 92Z\" fill=\"{c}\"/><circle cx=\"50\" cy=\"36\" r=\"11\" fill=\"#ffffff\"/>"}, {"n": "จดหมาย", "s": "<rect x=\"8\" y=\"22\" width=\"84\" height=\"56\" rx=\"6\" fill=\"{c}\"/><path d=\"M10 26L50 56L90 26\" stroke=\"#ffffff\" stroke-width=\"5\" fill=\"none\"/>"}, {"n": "โน้ตเพลง", "s": "<path d=\"M38 20L82 10V70\" stroke=\"{c}\" stroke-width=\"7\" fill=\"none\"/><circle cx=\"28\" cy=\"75\" r=\"14\" fill=\"{c}\"/><circle cx=\"72\" cy=\"66\" r=\"14\" fill=\"{c}\"/>"}, {"n": "กล้อง", "s": "<rect x=\"8\" y=\"28\" width=\"84\" height=\"56\" rx=\"10\" fill=\"{c}\"/><rect x=\"34\" y=\"18\" width=\"32\" height=\"14\" rx=\"4\" fill=\"{c}\"/><circle cx=\"50\" cy=\"56\" r=\"18\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"56\" r=\"10\" fill=\"{c}\"/>"}, {"n": "กล่องของขวัญ", "s": "<rect x=\"12\" y=\"38\" width=\"76\" height=\"52\" fill=\"{c}\"/><rect x=\"8\" y=\"26\" width=\"84\" height=\"16\" fill=\"{c}\"/><rect x=\"45\" y=\"26\" width=\"10\" height=\"64\" fill=\"#ffffff\"/>"}, {"n": "มงกุฎ", "s": "<path d=\"M8 74L16 34L36 52L50 22L64 52L84 34L92 74Z\" fill=\"{c}\"/><rect x=\"8\" y=\"78\" width=\"84\" height=\"10\" fill=\"{c}\"/>"}, {"n": "ริบบิ้น", "s": "<path d=\"M4 28H96V72H4L16 50Z\" fill=\"{c}\"/>"}, {"n": "เหรียญตรา", "s": "<circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"{c}\"/><circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"4\"/>"}, {"n": "แก้วกาแฟ", "s": "<path d=\"M18 36H72V66A22 22 0 0 1 50 88H40A22 22 0 0 1 18 66Z\" fill=\"{c}\"/><path d=\"M72 44H82A12 12 0 0 1 82 68H72\" stroke=\"{c}\" stroke-width=\"7\" fill=\"none\"/>"}, {"n": "เค้ก", "s": "<rect x=\"12\" y=\"50\" width=\"76\" height=\"34\" rx=\"4\" fill=\"{c}\"/><rect x=\"12\" y=\"36\" width=\"76\" height=\"16\" rx=\"4\" fill=\"{c}\"/><rect x=\"47\" y=\"18\" width=\"6\" height=\"18\" fill=\"{c}\"/><path d=\"M50 6l5 10h-10z\" fill=\"{c}\"/>"}, {"n": "ธง", "s": "<rect x=\"18\" y=\"8\" width=\"8\" height=\"88\" fill=\"{c}\"/><path d=\"M26 12H84L72 34L84 56H26Z\" fill=\"{c}\"/>"}, {"n": "ที่คั่นหนังสือ", "s": "<path d=\"M24 6H76V94L50 74L24 94Z\" fill=\"{c}\"/>"}, {"n": "ถ้วยรางวัล", "s": "<path d=\"M26 12H74V40A24 24 0 0 1 26 40Z\" fill=\"{c}\"/><path d=\"M26 20H10A14 14 0 0 0 26 40M74 20H90A14 14 0 0 1 74 40\" stroke=\"{c}\" stroke-width=\"6\" fill=\"none\"/><rect x=\"44\" y=\"60\" width=\"12\" height=\"18\" fill=\"{c}\"/><rect x=\"28\" y=\"78\" width=\"44\" height=\"12\" rx=\"3\" fill=\"{c}\"/>"}, {"n": "จรวด", "s": "<path d=\"M50 4C68 20 72 48 66 70H34C28 48 32 20 50 4Z\" fill=\"{c}\"/><circle cx=\"50\" cy=\"40\" r=\"8\" fill=\"#ffffff\"/><path d=\"M34 60L18 76V56ZM66 60L82 76V56ZM40 70L44 90H56L60 70Z\" fill=\"{c}\"/>"}, {"n": "เครื่องบินกระดาษ", "s": "<path d=\"M4 46L96 8L70 92L48 66L36 80V58L80 22L30 52Z\" fill=\"{c}\"/>"}, {"n": "บ้าน", "s": "<path d=\"M50 6L94 44H82V94H18V44H6Z\" fill=\"{c}\"/><rect x=\"40\" y=\"62\" width=\"20\" height=\"32\" fill=\"#ffffff\"/>"}, {"n": "กราฟแท่ง", "s": "<rect x=\"12\" y=\"56\" width=\"16\" height=\"32\" fill=\"{c}\"/><rect x=\"38\" y=\"36\" width=\"16\" height=\"52\" fill=\"{c}\"/><rect x=\"64\" y=\"16\" width=\"16\" height=\"72\" fill=\"{c}\"/>"}, {"n": "นาฬิกา", "s": "<circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"{c}\"/><path d=\"M50 22V52L68 64\" stroke=\"#ffffff\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "กุญแจ", "s": "<path d=\"M30 44V32A20 20 0 0 1 70 32V44\" stroke=\"{c}\" stroke-width=\"9\" fill=\"none\"/><rect x=\"18\" y=\"42\" width=\"64\" height=\"50\" rx=\"8\" fill=\"{c}\"/>"}, {"n": "กระดิ่ง", "s": "<path d=\"M50 8C32 8 26 24 26 42V64L16 76H84L74 64V42C74 24 68 8 50 8Z\" fill=\"{c}\"/><circle cx=\"50\" cy=\"86\" r=\"8\" fill=\"{c}\"/>"}, {"n": "โล่", "s": "<path d=\"M50 6L88 18V48C88 72 70 88 50 96C30 88 12 72 12 48V18Z\" fill=\"{c}\"/>"}, {"n": "ปลา", "s": "<ellipse cx=\"46\" cy=\"50\" rx=\"34\" ry=\"22\" fill=\"{c}\"/><path d=\"M76 50L96 30V70Z\" fill=\"{c}\"/><circle cx=\"32\" cy=\"45\" r=\"5\" fill=\"#ffffff\"/>"}, {"n": "จุดตกแต่ง", "s": "<circle cx=\"20\" cy=\"20\" r=\"7\" fill=\"{c}\"/><circle cx=\"20\" cy=\"50\" r=\"7\" fill=\"{c}\"/><circle cx=\"20\" cy=\"80\" r=\"7\" fill=\"{c}\"/><circle cx=\"50\" cy=\"20\" r=\"7\" fill=\"{c}\"/><circle cx=\"50\" cy=\"50\" r=\"7\" fill=\"{c}\"/><circle cx=\"50\" cy=\"80\" r=\"7\" fill=\"{c}\"/><circle cx=\"80\" cy=\"20\" r=\"7\" fill=\"{c}\"/><circle cx=\"80\" cy=\"50\" r=\"7\" fill=\"{c}\"/><circle cx=\"80\" cy=\"80\" r=\"7\" fill=\"{c}\"/>"}, {"n": "วงแหวน", "s": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"none\" stroke=\"{c}\" stroke-width=\"12\"/>"}, {"n": "กรอบ", "s": "<path d=\"M6 6H94V94H6Z M18 18V82H82V18Z\" fill=\"{c}\" fill-rule=\"evenodd\"/>"}, {"n": "ขีดเส้นใต้", "s": "<path d=\"M4 60C30 40 60 80 96 36\" stroke=\"{c}\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "ผีเสื้อ", "s": "<ellipse cx=\"30\" cy=\"38\" rx=\"22\" ry=\"26\" fill=\"{c}\"/><ellipse cx=\"70\" cy=\"38\" rx=\"22\" ry=\"26\" fill=\"{c}\"/><ellipse cx=\"32\" cy=\"72\" rx=\"14\" ry=\"16\" fill=\"{c}\"/><ellipse cx=\"68\" cy=\"72\" rx=\"14\" ry=\"16\" fill=\"{c}\"/><rect x=\"47\" y=\"24\" width=\"6\" height=\"58\" rx=\"3\" fill=\"{c}\"/>"}, {"n": "ดาวหาง", "s": "<circle cx=\"68\" cy=\"34\" r=\"20\" fill=\"{c}\"/><path d=\"M52 44L6 92L14 96L60 52Z\" fill=\"{c}\" opacity=\".6\"/><path d=\"M42 58L16 84L22 90L48 64Z\" fill=\"{c}\" opacity=\".35\"/>"}, {"n": "ฟองสบู่", "s": "<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"none\" stroke=\"{c}\" stroke-width=\"6\"/><path d=\"M28 36A26 26 0 0 1 42 24\" stroke=\"{c}\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "เต่า", "s": "<ellipse cx=\"50\" cy=\"52\" rx=\"36\" ry=\"24\" fill=\"{c}\"/><circle cx=\"50\" cy=\"26\" r=\"11\" fill=\"{c}\"/><rect x=\"22\" y=\"70\" width=\"10\" height=\"14\" rx=\"4\" fill=\"{c}\"/><rect x=\"68\" y=\"70\" width=\"10\" height=\"14\" rx=\"4\" fill=\"{c}\"/><path d=\"M36 46L64 46M50 36V60\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"/>"}, {"n": "ร่ม", "s": "<path d=\"M6 50A44 40 0 0 1 94 50Z\" fill=\"{c}\"/><path d=\"M50 50V84A8 8 0 0 0 66 84\" stroke=\"{c}\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "ไอศกรีม", "s": "<circle cx=\"50\" cy=\"34\" r=\"24\" fill=\"{c}\"/><circle cx=\"34\" cy=\"46\" r=\"16\" fill=\"{c}\"/><circle cx=\"66\" cy=\"46\" r=\"16\" fill=\"{c}\"/><path d=\"M36 52L50 94L64 52Z\" fill=\"{c}\" opacity=\".7\"/>"}, {"n": "ส้ม", "s": "<circle cx=\"50\" cy=\"56\" r=\"36\" fill=\"{c}\"/><path d=\"M50 22C52 12 60 8 70 10\" stroke=\"#16a34a\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"64\" cy=\"18\" rx=\"12\" ry=\"7\" fill=\"#16a34a\" transform=\"rotate(-20 64 18)\"/>"}, {"n": "แอปเปิ้ล", "s": "<path d=\"M50 32C36 22 8 26 10 58C12 84 32 96 42 90C46 88 54 88 58 90C68 96 88 84 90 58C92 26 64 22 50 32Z\" fill=\"{c}\"/><path d=\"M50 30C50 20 52 12 60 6\" stroke=\"#7c2d12\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><ellipse cx=\"68\" cy=\"12\" rx=\"11\" ry=\"6\" fill=\"#16a34a\" transform=\"rotate(-25 68 12)\"/>"}, {"n": "ชามข้าว", "s": "<path d=\"M8 44H92A42 42 0 0 1 8 44Z\" fill=\"{c}\"/><rect x=\"30\" y=\"80\" width=\"40\" height=\"8\" rx=\"4\" fill=\"{c}\"/><path d=\"M30 26Q50 6 70 26\" stroke=\"{c}\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "แมว", "s": "<path d=\"M16 44L22 12L42 30H58L78 12L84 44C88 60 80 86 50 86C20 86 12 60 16 44Z\" fill=\"{c}\"/><circle cx=\"36\" cy=\"54\" r=\"5\" fill=\"#ffffff\"/><circle cx=\"64\" cy=\"54\" r=\"5\" fill=\"#ffffff\"/><path d=\"M46 66H54L50 71Z\" fill=\"#ffffff\"/>"}, {"n": "หมวกบัณฑิต", "s": "<path d=\"M50 14L96 36L50 58L4 36Z\" fill=\"{c}\"/><path d=\"M24 48V70C24 78 76 78 76 70V48L50 60Z\" fill=\"{c}\"/><path d=\"M86 40V66\" stroke=\"{c}\" stroke-width=\"4\"/><circle cx=\"86\" cy=\"70\" r=\"5\" fill=\"{c}\"/>"}, {"n": "เพชร", "s": "<path d=\"M24 20H76L94 40L50 90L6 40Z\" fill=\"{c}\"/><path d=\"M6 40H94M36 20L50 40L64 20M50 40V90\" stroke=\"#ffffff\" stroke-width=\"3\" fill=\"none\" opacity=\".7\"/>"}, {"n": "โคมไฟ", "s": "<path d=\"M30 16H70L84 60H16Z\" fill=\"{c}\"/><rect x=\"48\" y=\"60\" width=\"4\" height=\"22\" fill=\"{c}\"/><rect x=\"30\" y=\"80\" width=\"40\" height=\"8\" rx=\"4\" fill=\"{c}\"/><circle cx=\"50\" cy=\"48\" r=\"8\" fill=\"#ffffff\" opacity=\".8\"/>"}, {"n": "ลูกโป่ง", "s": "<ellipse cx=\"42\" cy=\"38\" rx=\"28\" ry=\"34\" fill=\"{c}\"/><path d=\"M38 72L42 78L46 72Z\" fill=\"{c}\"/><path d=\"M42 78C36 86 50 90 44 98\" stroke=\"{c}\" stroke-width=\"3\" fill=\"none\"/>"}, {"n": "ดอกกุหลาบ", "s": "<circle cx=\"50\" cy=\"44\" r=\"26\" fill=\"{c}\"/><circle cx=\"50\" cy=\"44\" r=\"14\" fill=\"#ffffff\" opacity=\".55\"/><path d=\"M50 70V96M50 84Q34 78 30 66\" stroke=\"#16a34a\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "สายรุ้ง", "s": "<path d=\"M6 70A44 44 0 0 1 94 70\" stroke=\"{c}\" stroke-width=\"10\" fill=\"none\"/><path d=\"M18 70A32 32 0 0 1 82 70\" stroke=\"#ffffff\" stroke-width=\"5\" fill=\"none\" opacity=\".6\"/><path d=\"M26 70A24 24 0 0 1 74 70\" stroke=\"{c}\" stroke-width=\"6\" fill=\"none\" opacity=\".5\"/>"}, {"n": "กระต่าย", "s": "<ellipse cx=\"50\" cy=\"62\" rx=\"28\" ry=\"24\" fill=\"{c}\"/><ellipse cx=\"38\" cy=\"22\" rx=\"8\" ry=\"22\" fill=\"{c}\"/><ellipse cx=\"62\" cy=\"22\" rx=\"8\" ry=\"22\" fill=\"{c}\"/><circle cx=\"42\" cy=\"58\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"58\" cy=\"58\" r=\"4\" fill=\"#ffffff\"/>"}, {"n": "นก", "s": "<ellipse cx=\"46\" cy=\"54\" rx=\"34\" ry=\"24\" fill=\"{c}\"/><circle cx=\"66\" cy=\"38\" r=\"14\" fill=\"{c}\"/><path d=\"M78 36L94 42L78 48Z\" fill=\"{c}\"/><circle cx=\"70\" cy=\"34\" r=\"3\" fill=\"#ffffff\"/><path d=\"M26 50Q40 36 54 50Z\" fill=\"#ffffff\" opacity=\".5\"/>"}, {"n": "ต้นคริสต์มาส", "s": "<path d=\"M50 6L72 36H64L84 60H16L36 36H28Z\" fill=\"{c}\"/><path d=\"M50 60L80 92H20Z\" fill=\"{c}\"/><rect x=\"44\" y=\"88\" width=\"12\" height=\"8\" fill=\"{c}\"/>"}, {"n": "ดาวหิมะ", "s": "<path d=\"M50 6V94M10 28L90 72M10 72L90 28\" stroke=\"{c}\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"50\" cy=\"50\" r=\"10\" fill=\"{c}\"/>"}, {"n": "โทรศัพท์", "s": "<rect x=\"28\" y=\"6\" width=\"44\" height=\"88\" rx=\"10\" fill=\"{c}\"/><rect x=\"34\" y=\"18\" width=\"32\" height=\"56\" rx=\"3\" fill=\"#ffffff\" opacity=\".85\"/><circle cx=\"50\" cy=\"84\" r=\"4\" fill=\"#ffffff\"/>"}, {"n": "เครื่องหมายอัศเจรีย์", "s": "<circle cx=\"50\" cy=\"50\" r=\"44\" fill=\"{c}\"/><rect x=\"44\" y=\"20\" width=\"12\" height=\"40\" rx=\"6\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"74\" r=\"7\" fill=\"#ffffff\"/>"}, {"n": "ป้ายราคา", "s": "<path d=\"M10 28L56 28L90 50L56 72L10 72Z\" fill=\"{c}\"/><circle cx=\"24\" cy=\"50\" r=\"6\" fill=\"#ffffff\"/>"}, {"n": "ตั๋ว", "s": "<path d=\"M6 26H94V42A8 8 0 0 0 94 58V74H6V58A8 8 0 0 0 6 42Z\" fill=\"{c}\"/><path d=\"M68 30V70\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-dasharray=\"4 5\"/>"}, {"n": "ลูกบอล", "s": "<circle cx=\"50\" cy=\"50\" r=\"42\" fill=\"{c}\"/><path d=\"M8 50H92M50 8C30 30 30 70 50 92M50 8C70 30 70 70 50 92\" stroke=\"#ffffff\" stroke-width=\"4\" fill=\"none\" opacity=\".7\"/>"}, {"n": "แว่นตา", "s": "<circle cx=\"28\" cy=\"56\" r=\"20\" fill=\"none\" stroke=\"{c}\" stroke-width=\"8\"/><circle cx=\"72\" cy=\"56\" r=\"20\" fill=\"none\" stroke=\"{c}\" stroke-width=\"8\"/><path d=\"M48 54Q50 48 52 54M8 50L2 36M92 50L98 36\" stroke=\"{c}\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "หนังสือ", "s": "<rect x=\"12\" y=\"12\" width=\"76\" height=\"76\" rx=\"6\" fill=\"{c}\"/><rect x=\"22\" y=\"12\" width=\"6\" height=\"76\" fill=\"#ffffff\" opacity=\".5\"/><path d=\"M36 32H76M36 46H76M36 60H66\" stroke=\"#ffffff\" stroke-width=\"4\" stroke-linecap=\"round\"/>"}, {"n": "ดินสอ", "s": "<path d=\"M70 8L92 30L36 86L12 92L18 68Z\" fill=\"{c}\"/><path d=\"M70 8L92 30L84 38L62 16Z\" fill=\"{c}\" opacity=\".7\"/><path d=\"M18 68L36 86L12 92Z\" fill=\"#ffffff\" opacity=\".8\"/>"}, {"n": "แปรงทาสี", "s": "<rect x=\"10\" y=\"66\" width=\"60\" height=\"16\" rx=\"8\" fill=\"{c}\"/><path d=\"M68 56H90V72H68Z\" fill=\"{c}\"/><path d=\"M54 66C60 40 72 36 92 40L90 56C70 52 64 56 62 66Z\" fill=\"{c}\" opacity=\".8\"/>"}, {"n": "ดาวเคราะห์", "s": "<circle cx=\"50\" cy=\"50\" r=\"28\" fill=\"{c}\"/><ellipse cx=\"50\" cy=\"50\" rx=\"46\" ry=\"12\" fill=\"none\" stroke=\"{c}\" stroke-width=\"6\" transform=\"rotate(-18 50 50)\"/>"}, {"n": "ก้อนหิน", "s": "<path d=\"M14 80C6 60 18 34 40 28C58 22 78 26 88 42C96 56 92 80 76 86C60 92 22 92 14 80Z\" fill=\"{c}\"/><path d=\"M36 50C42 44 50 44 56 50\" stroke=\"#ffffff\" stroke-width=\"3\" fill=\"none\" opacity=\".5\"/>"}, {"n": "ใบโคลเวอร์", "s": "<circle cx=\"34\" cy=\"34\" r=\"22\" fill=\"{c}\"/><circle cx=\"66\" cy=\"34\" r=\"22\" fill=\"{c}\"/><circle cx=\"34\" cy=\"66\" r=\"22\" fill=\"{c}\"/><circle cx=\"66\" cy=\"66\" r=\"22\" fill=\"{c}\"/><path d=\"M50 60V96\" stroke=\"{c}\" stroke-width=\"5\"/>"}, {"n": "รถยนต์", "s": "<path d=\"M8 62V48L24 30H66L86 48L92 52V62Z\" fill=\"{c}\"/><circle cx=\"28\" cy=\"66\" r=\"10\" fill=\"#ffffff\"/><circle cx=\"72\" cy=\"66\" r=\"10\" fill=\"#ffffff\"/><path d=\"M34 40H62L72 50H26Z\" fill=\"#ffffff\" opacity=\".6\"/>"}, {"n": "จักรยาน", "s": "<circle cx=\"24\" cy=\"66\" r=\"20\" fill=\"none\" stroke=\"{c}\" stroke-width=\"6\"/><circle cx=\"76\" cy=\"66\" r=\"20\" fill=\"none\" stroke=\"{c}\" stroke-width=\"6\"/><path d=\"M24 66L44 40H66L76 66M44 40L56 66H24\" stroke=\"{c}\" stroke-width=\"5\" fill=\"none\" stroke-linejoin=\"round\"/>"}, {"n": "ปลาวาฬ", "s": "<path d=\"M8 56C20 30 56 22 76 40L94 26L90 52L94 76L76 62C56 78 20 76 8 56Z\" fill=\"{c}\"/><circle cx=\"28\" cy=\"48\" r=\"4\" fill=\"#ffffff\"/>"}, {"n": "ดอกทานตะวัน", "s": "<circle cx=\"50\" cy=\"50\" r=\"18\" fill=\"#7c2d12\"/><path d=\"M50 4L56 22H44ZM50 96L56 78H44ZM4 50L22 44V56ZM96 50L78 44V56ZM16 16L30 26L22 34ZM84 84L70 74L78 66ZM84 16L74 30L66 22ZM16 84L30 74L22 66Z\" fill=\"{c}\"/>"}, {"n": "ไวน์แก้ว", "s": "<path d=\"M26 14H74Q76 50 50 56Q24 50 26 14Z\" fill=\"{c}\"/><rect x=\"47\" y=\"56\" width=\"6\" height=\"28\" fill=\"{c}\"/><rect x=\"32\" y=\"84\" width=\"36\" height=\"6\" rx=\"3\" fill=\"{c}\"/>"}, {"n": "ไฟฟ้าแรง", "s": "<path d=\"M60 4L24 54H48L40 96L78 42H52Z\" fill=\"{c}\" stroke=\"#ffffff\" stroke-width=\"2\"/>"}, {"n": "ประตูเปิด", "s": "<rect x=\"20\" y=\"8\" width=\"60\" height=\"84\" rx=\"4\" fill=\"{c}\"/><path d=\"M80 8L92 16V92L80 92Z\" fill=\"{c}\" opacity=\".6\"/><circle cx=\"62\" cy=\"52\" r=\"5\" fill=\"#ffffff\"/>"}, {"n": "กุ้ง", "s": "<path d=\"M68 30C84 40 88 60 76 74C66 86 44 88 34 76M34 76C22 62 26 44 40 36C52 30 58 36 50 46\" stroke=\"{c}\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"54\" cy=\"44\" r=\"4\" fill=\"#ffffff\"/><path d=\"M30 80L16 92M40 84L30 96\" stroke=\"{c}\" stroke-width=\"5\" stroke-linecap=\"round\"/>"}, {"n": "หมีน้อย", "s": "<circle cx=\"24\" cy=\"26\" r=\"14\" fill=\"{c}\"/><circle cx=\"76\" cy=\"26\" r=\"14\" fill=\"{c}\"/><circle cx=\"50\" cy=\"56\" r=\"36\" fill=\"{c}\"/><circle cx=\"38\" cy=\"50\" r=\"5\" fill=\"#1d1f27\"/><circle cx=\"62\" cy=\"50\" r=\"5\" fill=\"#1d1f27\"/><ellipse cx=\"50\" cy=\"63\" rx=\"12\" ry=\"9\" fill=\"#ffffff\"/><ellipse cx=\"50\" cy=\"59\" rx=\"4\" ry=\"3\" fill=\"#1d1f27\"/><path d=\"M42 68Q50 76 58 68\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"60\" r=\"4\" fill=\"#fb7185\" opacity=\".7\"/><circle cx=\"70\" cy=\"60\" r=\"4\" fill=\"#fb7185\" opacity=\".7\"/>"}, {"n": "เมฆยิ้ม", "s": "<path d=\"M22 72a18 18 0 0 1 2-36 26 26 0 0 1 48-6 20 20 0 0 1 8 42z\" fill=\"{c}\"/><circle cx=\"40\" cy=\"52\" r=\"4\" fill=\"#1d1f27\"/><circle cx=\"60\" cy=\"52\" r=\"4\" fill=\"#1d1f27\"/><path d=\"M44 60Q50 66 56 60\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "ดาวยิ้ม", "s": "<path d=\"M50 6L61 38H95L67 58L78 92L50 71L22 92L33 58L5 38H39Z\" fill=\"{c}\"/><circle cx=\"41\" cy=\"52\" r=\"3.5\" fill=\"#1d1f27\"/><circle cx=\"59\" cy=\"52\" r=\"3.5\" fill=\"#1d1f27\"/><path d=\"M43 60Q50 66 57 60\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "สตรอว์เบอร์รี่ยิ้ม", "s": "<path d=\"M50 92C26 80 10 62 14 40C18 20 36 14 50 20C64 14 82 20 86 40C90 62 74 80 50 92Z\" fill=\"{c}\"/><path d=\"M28 24L40 32L50 20L60 32L72 24L66 36H34Z\" fill=\"#16a34a\"/><circle cx=\"40\" cy=\"52\" r=\"3.5\" fill=\"#1d1f27\"/><circle cx=\"60\" cy=\"52\" r=\"3.5\" fill=\"#1d1f27\"/><path d=\"M43 62Q50 68 57 62\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "ลูกโอ๊กยิ้ม", "s": "<ellipse cx=\"50\" cy=\"62\" rx=\"32\" ry=\"30\" fill=\"{c}\"/><path d=\"M18 42H82V34Q82 20 50 20Q18 20 18 34Z\" fill=\"#92400e\"/><path d=\"M50 20V8\" stroke=\"#92400e\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"40\" cy=\"62\" r=\"3.5\" fill=\"#1d1f27\"/><circle cx=\"60\" cy=\"62\" r=\"3.5\" fill=\"#1d1f27\"/><path d=\"M43 72Q50 78 57 72\" stroke=\"#1d1f27\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/>"}, {"n": "เทปกาว", "s": "<rect x=\"6\" y=\"36\" width=\"88\" height=\"28\" fill=\"{c}\" opacity=\".75\" transform=\"rotate(-8 50 50)\"/><path d=\"M10 40L90 34\" stroke=\"#ffffff\" stroke-width=\"2\" opacity=\".5\" transform=\"rotate(-8 50 50)\"/>"}, {"n": "คลิปหนีบกระดาษ", "s": "<path d=\"M34 86V26A16 16 0 0 1 66 26V74A10 10 0 0 1 46 74V32\" stroke=\"{c}\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"}, {"n": "เมฆพูด", "s": "<path d=\"M20 70a16 16 0 0 1 2-30 22 22 0 0 1 40-8 18 18 0 0 1 24 22 14 14 0 0 1-6 16H28Z\" fill=\"{c}\"/><path d=\"M30 80L26 94L42 82Z\" fill=\"{c}\"/>"}, {"n": "สไลด์", "s": "<path fill-rule=\"evenodd\" d=\"M6 12h88v60H6zM14 20v44h72V20z\" fill=\"{c}\"/><path d=\"M28 58V44h8v14zM44 58V34h8v24zM60 58V40h8v18z\" fill=\"{c}\"/><path d=\"M50 72v12M34 92h32\" stroke=\"{c}\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/>"}];
 function svgOf(e){const ic=ICONS.find(x=>x.n===e.ic)||ICONS[0];return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">${ic.s.split("{c}").join(e.fill||"#1d1f27")}</svg>`}
 /* boot */
 function start(d){
   let saved=d&&d.S?d:null;
   try{const np=JSON.parse(localStorage.getItem('lamun-pick')||'null');if(np&&(Array.isArray(np.els)||Array.isArray(np.pages))){localStorage.removeItem('lamun-pick');const src=Array.isArray(np.pages)&&np.pages.length?np.pages:[{bg:np.bg,els:np.els,w:np.w,h:np.h}];const pg=src.map(p=>({bg:p.bg,els:(p.els||[]).map(e=>({...e,id:nid()})),w:p.w||(p.size&&p.size[0])||np.w||1080,h:p.h||(p.size&&p.size[1])||np.h||1080}));saved={S:{name:np.name,w:pg[0].w,h:pg[0].h,bg:pg[0].bg,els:pg[0].els,pages:pg,pi:0},uploads:[]}}}catch(_){}
+  const hv=readShareHash();
+  if(hv){const old=localStorage.getItem('lamun-v1');if(old)localStorage.setItem('lamun-v1-backup',old);saved=hv;history.replaceState(null,'',location.pathname+location.search)}
   if(!saved){try{saved=JSON.parse(localStorage.getItem('lamun-v1'))}catch(_){}}
   if(saved&&saved.S&&Array.isArray(saved.S.els)){S=saved.S;sel=saved.sel||null;uploads=saved.uploads||uploads}
   else loadTpl(0,true);
