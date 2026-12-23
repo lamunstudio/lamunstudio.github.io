@@ -64,6 +64,7 @@ details pre{margin-top:10px}
 
 .logo-img{height:40px;width:auto;display:block}
 .logo-name{font:700 18px Kanit,sans-serif;color:var(--ink);white-space:nowrap}
+.inbox{list-style:none;padding:0;margin:0;display:grid;gap:12px}.inbox li{background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(15,23,42,.06)}.inbox .who{font-weight:600}.inbox .msg{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--soft)}.inbox time{font-size:12px;color:var(--mut)}.inbox .msg p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}.inbox .msg.from-admin{background:#eef2ff}.inbox .reply{margin-top:12px;display:grid;gap:8px}.inbox .reply textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical}.inbox .reply button{justify-self:end;height:40px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(135deg,#7d2ae8,#6d28d9);color:#fff;font:inherit;cursor:pointer}.inbox .reply button:disabled{opacity:.45;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -77,6 +78,7 @@ details pre{margin-top:10px}
     <button data-tab="layout">จัดวางหน้าแรก</button>
     <button data-tab="source" hidden>ซอร์สโค้ด</button>
     <button data-tab="users" hidden>ผู้ใช้และสิทธิ์</button>
+    <button data-tab="inbox" hidden>ข้อความจากผู้ใช้</button>
     <div class="role" id="roleTxt">กำลังตรวจสอบสิทธิ์...</div>
   </nav>
   <main class="content">
@@ -126,6 +128,12 @@ details pre{margin-top:10px}
         <a href="code.html" style="height:42px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:linear-gradient(135deg,#7d2ae8,#6d28d9);color:#fff;text-decoration:none">เปิดหน้าซอร์สโค้ด</a>
       </div>
     </section>
+    <section class="pane" id="t-inbox">
+      <h2>ข้อความจากผู้ใช้</h2>
+      <p class="hint">ข้อความที่ผู้ใช้ส่งมาจากปุ่มมุมขวาล่างของหน้าแรก เห็นได้เฉพาะผู้ดูแล</p>
+      <p class="hint" id="inboxInfo">กำลังโหลด...</p>
+      <ul class="inbox" id="inboxList"></ul>
+    </section>
     <section class="pane" id="t-users">
       <h2>ผู้ใช้และสิทธิ์</h2>
       <p class="hint">ดูรายชื่อและอีเมลของผู้ที่เข้าถึงเว็บนี้ได้ ค้นหาตามชื่อหรืออีเมล</p>
@@ -145,7 +153,7 @@ details pre{margin-top:10px}
 const $=i=>document.getElementById(i);
 const C=window.claude;
 const D={siteName:'Lamun Studio',subtitle:'',tagline:'วันนี้คุณจะดีไซน์อะไร?',announce:'',footer:'แม่แบบทั้งหมดเป็นข้อมูลตัวอย่าง แก้ไขข้อความและรูปได้ในหน้าแก้ไข',accent:'#7d2ae8',hidden:[],featured:[],layout:[{id:'hero',show:true},{id:'featured',show:true},{id:'all',show:true},{id:'foot',show:true}]};
-const LAYNAME={hero:'หัวข้อ ช่องค้นหา ประเภทงาน และหมวด',featured:'ดีไซน์ต่อ',all:'เทมเพลตทั้งหมด',foot:'ข้อความท้ายเว็บ'};
+const LAYNAME={hero:'หัวข้อ ช่องค้นหา ประเภทงาน และหมวด',featured:'ดีไซน์ต่อ',all:'แม่แบบทั้งหมด',foot:'ข้อความท้ายเว็บ'};
 let db=null,usr=null,canEdit=false,state=JSON.parse(JSON.stringify(D));
 const say=(t,bad)=>{const m=$('msg');m.textContent=t;m.style.color=bad?'#dc2626':''};
 function fill(c){
@@ -219,6 +227,7 @@ async function init(){
   $('roleTxt').textContent=canEdit?'สิทธิ์: ผู้ดูแล (Admin)':'สิทธิ์: ผู้ใช้ (User) ดูได้อย่างเดียว';
   document.querySelector('[data-tab=source]').hidden=!canEdit;
   document.querySelector('[data-tab=users]').hidden=!canEdit;
+  document.querySelector('[data-tab=inbox]').hidden=!canEdit;
   try{db=await C.use('db')}catch(_){db=null}
   if(!db){say('ลงชื่อเข้าใช้เพื่อโหลดการตั้งค่าล่าสุด');return}
   try{const s=await db.doc('site/config').get();if(s&&s.exists){state=Object.assign({},D,s.data());fill(state);renderLayout()}}
@@ -229,6 +238,66 @@ async function init(){
   if(!canEdit)say('คุณดูค่าได้อย่างเดียว ให้ผู้ดูแลแก้ไขให้');
   loadSource();
   if(canEdit)loadUsers('');
+  if(canEdit)startInbox();
+}
+function startInbox(){
+  const list=$('inboxList'),info=$('inboxInfo');
+  const slow=setTimeout(()=>{info.textContent='ยังโหลดข้อความไม่ได้ ลองใหม่ภายหลัง'},10000);
+  const fail=e=>{clearTimeout(slow);info.textContent='โหลดข้อความไม่ได้'+(e&&e.code?' ('+e.code+')':'')};
+  let inbox={},replies={},got={inbox:false,replies:false},names={};
+  const drafts={};
+  const docsOf=snap=>{const out={};snap.docs.forEach(d=>{const data=d.exists?d.data():null;if(data&&Array.isArray(data.messages))out[d.id]=data.messages});return out};
+  const render=async()=>{
+    if(!got.inbox||!got.replies)return;
+    clearTimeout(slow);
+    list.querySelectorAll('textarea[data-uid]').forEach(t=>{if(t.value.trim())drafts[t.dataset.uid]=t.value});
+    const ids=[...new Set([...Object.keys(inbox),...Object.keys(replies)])];
+    const rows=ids.map(id=>({id,items:[
+      ...(inbox[id]||[]).map(m=>({text:m.text,at:m.at,from:'user'})),
+      ...(replies[id]||[]).map(m=>({text:m.text,at:m.at,from:'admin'}))
+    ].sort((a,b)=>String(b.at).localeCompare(String(a.at)))})).filter(r=>r.items.length).sort((a,b)=>String(b.items[0].at).localeCompare(String(a.items[0].at)));
+    const senders=Object.keys(inbox).filter(id=>(inbox[id]||[]).length).length;
+    try{ if(rows.length&&usr&&usr.profiles) names=await usr.profiles(rows.map(r=>r.id)) }catch(_){}
+    list.replaceChildren();
+    info.textContent=senders?'ผู้ที่ส่งข้อความ '+senders+' คน':'ยังไม่มีข้อความจากผู้ใช้';
+    rows.forEach(r=>{
+      const name=(names[r.id]&&names[r.id].name)||'ผู้ใช้ไม่ระบุชื่อ';
+      const li=document.createElement('li');li.dataset.uid=r.id;
+      const who=document.createElement('div');who.className='who';who.textContent=name;li.append(who);
+      r.items.forEach(m=>{
+        const box=document.createElement('div');box.className='msg'+(m.from==='admin'?' from-admin':'');
+        const tm=document.createElement('time');tm.textContent=(m.from==='admin'?'ทีมงานตอบ · ':'')+when(m.at);
+        const p=document.createElement('p');p.textContent=m.text||'';
+        box.append(tm,p);li.append(box);
+      });
+      const form=document.createElement('div');form.className='reply';
+      const ta=document.createElement('textarea');ta.rows=2;ta.maxLength=500;ta.dataset.uid=r.id;ta.value=drafts[r.id]||'';
+      ta.placeholder='พิมพ์คำตอบถึง '+name;ta.setAttribute('aria-label','คำตอบถึง '+name);
+      const btn=document.createElement('button');btn.type='button';btn.dataset.reply=r.id;btn.textContent='ส่งคำตอบ';
+      form.append(ta,btn);li.append(form);
+      list.append(li);
+    });
+  };
+  db.collection('inbox').onSnapshot(snap=>{inbox=docsOf(snap);got.inbox=true;render()},fail);
+  db.collection('replies').onSnapshot(snap=>{replies=docsOf(snap);got.replies=true;render()},fail);
+  list.addEventListener('click',async ev=>{
+    const b=ev.target.closest('[data-reply]');if(!b||!canEdit||!db)return;
+    const uid=b.dataset.reply;
+    const ta=[...list.querySelectorAll('textarea[data-uid]')].find(t=>t.dataset.uid===uid);
+    const text=(ta?ta.value:'').trim();
+    if(!text){say('พิมพ์คำตอบก่อนกดส่ง',true);return}
+    b.disabled=true;say('กำลังส่งคำตอบ...');
+    try{
+      const ref=db.doc('replies/'+uid);
+      const snap=await ref.get();
+      const old=snap&&snap.exists&&snap.data()&&Array.isArray(snap.data().messages)?snap.data().messages:[];
+      await ref.set({messages:[...old,{text:text.slice(0,500),at:new Date().toISOString()}].slice(-50)});
+      if(ta)ta.value='';
+      delete drafts[uid];
+      say('ส่งคำตอบแล้ว');
+    }catch(_){say('ส่งคำตอบไม่สำเร็จ ลองใหม่อีกครั้ง',true)}
+    finally{b.disabled=false}
+  });
 }
 async function loadUsers(q){
   const list=$('ulist');list.replaceChildren();
